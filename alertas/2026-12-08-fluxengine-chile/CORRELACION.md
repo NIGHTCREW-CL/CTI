@@ -1,8 +1,8 @@
-# Dictamen de atribución técnica y correlación con TA2725
+# Identificación del malware FluxEngine y contraste con el actor TA2725
 
-**NIGHT CREW · 08-12-2026 · Revisión 1.2**
+**NIGHT CREW · 08-12-2026 · Revisión 1.2.1**
 
-**Dictamen de NIGHT CREW:** atribuimos técnicamente la cadena judicial investigada a una operación de distribución de **FluxEngine, con alta confianza**. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. El vínculo nominal con **TA2725 tiene baja confianza** y no establece la autoría local. Este es nuestro juicio sobre la evidencia revisada, no una atribución pendiente de que otro investigador la emita.
+**Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. Este es nuestro juicio sobre la evidencia revisada.
 
 La identificación del malware, la relación entre campañas y la identidad de quien las controla son conclusiones diferentes. El nombre TA2725 corresponde al actor; FluxEngine corresponde al malware. La confianza se asigna por cada afirmación.
 
@@ -56,11 +56,11 @@ Las alternativas que aún encajan con la evidencia son:
 
 La identificación local de FluxEngine no resuelve la diferencia con la clasificación Mispadu/URSA del aviso oficial. Resolverla requiere comparar las cargas maliciosas y su configuración, no solo el intérprete y las DLL auxiliares. Tampoco el diseño de una pantalla de acceso prueba el C2 ni identifica a su administrador.
 
-**Veredicto de atribución:**
+**Conclusiones sobre el malware, las campañas y el actor:**
 
-| Objeto de atribución | Dictamen de NIGHT CREW | Confianza |
+| Aspecto analizado | Dictamen de NIGHT CREW | Confianza |
 | :--- | :--- | :--- |
-| Cadena judicial e implante local | Operación de distribución de FluxEngine. | Alta. |
+| Malware identificado en la cadena judicial | FluxEngine. | Alta en la identificación del malware. |
 | Envíos posteriores desde el buzón comprometido | Actividad posterior vinculada al compromiso, con emisión autenticada demostrada. | Alta en el vínculo y la emisión; no identifica quién operaba la sesión. |
 | Totalidad de Documento Compartido bajo el mismo operador | Relación operativa presunta por host, señuelo y distribución posterior. | Media. |
 | Material local y aviso ACF26-01233 | Componentes compartidos y esquema de recolección coincidente. | Alta para esas coincidencias; identidad de operación no establecida. |

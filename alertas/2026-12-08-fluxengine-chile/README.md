@@ -6,13 +6,13 @@
 
 </div>
 
-# Phishing judicial en Chile: dictamen de atribución, FluxEngine y TA2725
+# Phishing judicial en Chile: malware FluxEngine y contexto de TA2725
 
 **NIGHT CREW · Cyber Threat Intelligence**<br />
-**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.2<br />
+**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.2.1<br />
 **Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas consultadas:** 8 de diciembre de 2026.
 
-> **Dictamen de NIGHT CREW:** atribuimos técnicamente la cadena judicial investigada a una operación de distribución de **FluxEngine, con alta confianza**. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. El vínculo nominal con **TA2725 es de baja confianza**: se apoya en el contexto público y no acredita la autoría de la operación local.
+> **Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**.
 
 ## Antecedentes y aporte de NIGHT CREW
 
@@ -30,7 +30,7 @@ El phishing que suplanta al Poder Judicial ya había sido advertido por el **CSI
 
 <img src="assets/correlacion.svg" width="100%" alt="Correlación: ANCI aporta tres componentes y el esquema de recolección coincidentes; Raiku un host de distribución; Proofpoint el vínculo contextual con TA2725. Dictamen de alta confianza para FluxEngine y baja para la atribución nominal de actor." />
 
-## Dictamen de atribución NIGHT CREW
+## Identificación del malware y atribución del actor
 
 La evidencia primaria revisada respalda, con **alta confianza**, la identificación de FluxEngine y una cadena de ejecución asociada a un señuelo judicial. También acredita envíos maliciosos desde una sesión autenticada de Outlook hacia destinatarios internos y externos. La relación de la línea «Documento Compartido» con esa operación es de **confianza media**: existe convergencia de infraestructura y de mensajes posteriores, pero no se recuperó el implante en los equipos examinados de esa línea. [L1–L3]
 
@@ -38,7 +38,7 @@ La evidencia primaria revisada respalda, con **alta confianza**, la identificaci
 
 | Afirmación | Evaluación | Fundamento y límite |
 | :--- | :--- | :--- |
-| Presencia de FluxEngine en evidencia local | **Alta confianza** | Artefactos de ejecución, registro, script y persistencia convergentes. [L1] |
+| Identificación del malware FluxEngine en evidencia local | **Alta confianza** | Artefactos de ejecución, registro, script y persistencia convergentes. [L1] |
 | Relación entre señuelo judicial y compromiso | **Alta confianza** | Acceso directo WebDAV, archivo cacheado y secuencia de ejecución; el mensaje inicial concreto del equipo comprometido no se recuperó. [L1] |
 | Envíos posteriores desde correo corporativo | **Alta confianza** | Correos originales correlacionados con auditoría de envío de una sesión de Outlook. No prueba automatización ni nuevas infecciones. [L2] |
 | Relación operativa de «Documento Compartido» | **Confianza media** | Infraestructura y señuelo coincidentes con los envíos posteriores; sin implante corroborado en los equipos revisados de esa línea. [L2–L3] |
@@ -161,6 +161,8 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 - [MITRE ATT&CK — T1204.002](https://attack.mitre.org/techniques/T1204/002/) y [T1204.004](https://attack.mitre.org/techniques/T1204/004/). Distinción entre apertura de archivo y copia/pegado de código malicioso.
 
 **Revisión 1.2:** se emite el dictamen propio, se verifican y añaden doce hashes, dos dominios escritos en los SCT y la coincidencia de once campos de recolección con el aviso oficial. Se distinguen indicadores de la cadena, bloqueos preventivos y candidatos sin corroboración. Se mantiene ejecución de archivo malicioso, sin mecanismo ClickFix observado.
+
+**Corrección editorial 1.2.1:** se distingue expresamente la identificación de FluxEngine como malware de la atribución de actividad al actor TA2725 en el texto, los títulos y las imágenes.
 
 ---
 
