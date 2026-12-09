@@ -1,10 +1,12 @@
 # Identificación del malware FluxEngine y contraste con el actor TA2725
 
-**NIGHT CREW · 08-12-2026 · Revisión 1.2.1**
+**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.3**
 
 **Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. Este es nuestro juicio sobre la evidencia revisada.
 
 La identificación del malware, la relación entre campañas y la identidad de quien las controla son conclusiones diferentes. El nombre TA2725 corresponde al actor; FluxEngine corresponde al malware. La confianza se asigna por cada afirmación.
+
+**Alcance de esta revisión:** correlacionar las alertas de ANCI y las investigaciones de Kometa, Raiku y Proofpoint con el material ya suministrado: correos, muestras, persistencia, panel y C2. La validación de controles de detección en un tenant es una actividad distinta y no es requisito de este análisis.
 
 ## 1. Componentes coincidentes con el aviso oficial
 
@@ -37,12 +39,19 @@ Ese esquema coincide con la URL publicada en el aviso oficial. En los SCT locale
 | Comparación | Coincidencia comprobada | Conclusión permitida | Lo que sigue abierto |
 | :--- | :--- | :--- | :--- |
 | Evidencia local ↔ [Raiku](https://raiku.cl/research/falso-cobro-tgr-azure-es) | FQDN exacto `pdf-0bb4bcb5.eastus2.cloudapp.azure[.]com`. | Nexo de distribución con la infraestructura publicada. | Control por el mismo operador y carga entregada en cada fecha. |
-| Evidencia local ↔ [Kometa](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Mecanismos compatibles de señuelo judicial y entrega mediante recursos remotos. | Coincidencia de TTP; útil para ordenar la cadena. | Identidad binaria o infraestructura de control común. |
+| [Kometa](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) ↔ [Raiku](https://raiku.cl/research/falso-cobro-tgr-azure-es) | FQDN exacto `pjud-be7bd0ec.westus.cloudapp.azure[.]com`. | Puente de infraestructura entre las dos investigaciones públicas. | No demuestra que todos los destinos de ambos informes sirvieran la misma carga. |
+| Evidencia local ↔ Kometa | Cadena compatible de señuelo judicial, recurso remoto y apertura de archivo; enlace con Raiku mediante los FQDN anteriores. | Convergencia de mecanismos y conexión documental de infraestructura. | El dominio WebDAV local y los dominios finales descritos por Kometa no son el mismo FQDN. |
 | Mensajes de Documento Compartido ↔ envíos posteriores locales | Mismo host de entrega y patrón de señuelo. | Relación operativa de confianza media. | Instalación de FluxEngine en cada destinatario y automatización del envío. |
 
 Compartir un proveedor, una IP de CDN, el idioma o una apariencia judicial tiene escaso valor identificativo por sí solo. La ruta `registrar.php` se considera junto con el esquema concreto de once campos y los componentes coincidentes. Los FQDN exactos pesan más que un proveedor compartido, pero tampoco identifican por sí solos al administrador.
 
 Una línea adicional de cotizaciones comparte otro FQDN exacto con la lista de Raiku y un HELO documentado en su investigación. Se conserva como correlación de infraestructura: sin carga recuperada no se incorpora a FluxEngine ni se atribuye a TA2725. La línea de facturas no tiene un nexo técnico suficiente. Se omiten los datos de las organizaciones receptoras.
+
+### Síntesis de los nexos
+
+**ANCI ↔ evidencia local:** tres componentes idénticos y once campos de recolección coincidentes. **Kometa ↔ Raiku:** host judicial exacto compartido. **Raiku ↔ correos locales:** host de Documento Compartido exacto compartido. **Evidencia local ↔ investigación pública de FluxEngine:** artefactos de identidad de familia, persistencia y nombre del panel/C2 reportado, con resolución preservada. **Proofpoint:** relación pública entre el actor TA2725 y el malware FluxEngine.
+
+Estos nexos conectan los avisos con las fases de entrega, implantación y control documentadas en el material aportado. Cada vínculo conserva su tipo: coincidencia binaria, infraestructura, comportamiento o relación actor–malware. No se cuentan todos como pruebas independientes de identidad del operador.
 
 ## 3. Atribución de actor: juicio propio y confianza
 
@@ -74,14 +83,12 @@ En la cadena local se documenta apertura de archivo malicioso y ejecución de sc
 
 No se adquirió un registro completo de todos los gestos del usuario; esto limita una afirmación absoluta sobre cualquier acción no observada, pero no cambia la clasificación de la secuencia que sí se reconstruyó. Esta distinción **no significa que FluxEngine o TA2725 nunca puedan aparecer en otra cadena con ClickFix**, ni atribuye otras campañas judiciales que empleen esa técnica.
 
-## 5. Fundamento del límite de confianza nominal
+## 5. Comportamiento reportado e impacto del caso
 
-| Evidencia adicional | Qué ayudaría a resolver |
-| :--- | :--- |
-| Comparación de payloads y configuración con muestras atribuidas por una fuente técnica a TA2725. | Si el vínculo excede bibliotecas e intérpretes de uso común. |
-| Reutilización de C2 o de identificadores operativos discriminantes, con rol y fechas corroborados. | Si existe infraestructura de control común, frente a un servicio compartido o un indicador histórico. |
-| Secuencias de entrega y control correlacionadas en el tiempo o confirmación técnica del emisor de la atribución. | Si las relaciones observadas pertenecen a una misma operación y justifican nombrar al operador. |
+La investigación pública de FluxEngine describe control remoto y transmisión de pantalla. Kometa describe robo de cookies y credenciales en la campaña judicial de su análisis; el aviso de ANCI describe una carga bancaria. El material local confirma malware y envíos posteriores desde el buzón comprometido. La extracción de información, el robo de sesiones y el acceso efectivo a portales **no se confirmaron ni se descartaron**.
 
-Esos nexos no están acreditados en el material revisado. Cuatro consultas por hash a informes existentes de VirusTotal, incluidas las muestras local y de referencia, no encontraron reportes; ese resultado no atribuye, exculpa ni clasifica como seguro ningún artefacto. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante.
+El panel, los indicadores C2 y las muestras aportadas forman parte de la correlación efectuada. Su incorporación no equivale por sí sola a demostrar control por un actor nominal o transferencia de datos. Las consultas KQL se conservan como apoyo complementario, sin condicionar el resultado de correlación a su ejecución.
+
+Las cuatro consultas por hash realizadas a informes existentes de VirusTotal no devolvieron reportes y no se usaron como evidencia de atribución. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante. [Detalle de comportamiento y fuentes](README.md#modus-operandi-reportado-y-resultado-observado).
 
 [Volver al aviso](README.md)

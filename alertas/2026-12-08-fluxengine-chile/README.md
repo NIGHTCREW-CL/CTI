@@ -9,8 +9,8 @@
 # Phishing judicial en Chile: malware FluxEngine y contexto de TA2725
 
 **NIGHT CREW · Cyber Threat Intelligence**<br />
-**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.2.1<br />
-**Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas consultadas:** 8 de diciembre de 2026.
+**Publicado:** 8 de diciembre de 2026 · **Actualizado:** 9 de diciembre de 2026 · **Versión:** 1.3<br />
+**Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas revisadas:** 8 y 9 de diciembre de 2026.
 
 > **Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**.
 
@@ -18,15 +18,17 @@
 
 El phishing que suplanta al Poder Judicial ya había sido advertido por el **CSIRT Nacional/ANCI**, el propio Poder Judicial y otros investigadores. Este análisis aporta la correlación de esos antecedentes con evidencia de ejecución, persistencia y envíos posteriores; no presenta el señuelo como un descubrimiento de NIGHT CREW.
 
+**Alcance:** correlacionar los avisos publicados con los correos, muestras, persistencia, panel y referencias C2 del material aportado. Las consultas de detección son un recurso complementario; su ejecución en un tenant no condiciona esta correlación documental y técnica.
+
 | Antecedente público | Qué permite comparar | Resultado de la correlación |
 | :--- | :--- | :--- |
 | [CSIRT Nacional/ANCI, ACF26-01233, 10-11-2026](https://csirt.gob.cl/alertas/acf26-01233/) | Phishing judicial clasificado allí como **Mispadu/URSA**, con hashes publicados. | Coinciden los bytes de un intérprete AutoIt y dos DLL auxiliares con los preservados localmente. El script principal tiene otro hash. Compartir componentes reutilizables no identifica al actor. |
 | [Poder Judicial, 10-11-2026](https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/150146) | Advertencia sobre correos de Estado Diario y suplantación del SII. | Confirma el antecedente de alertamiento; la temática compartida no demuestra una misma operación. |
-| [Kometa Labs, 25-10-2026](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Señuelo judicial, redirección y `search-ms:`/WebDAV. | Compatibilidad de la entrega; no identifica por sí sola la carga o al operador de nuestra evidencia. |
+| [Kometa Labs, 25-10-2026](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Señuelo judicial, redirección y `search-ms:`/WebDAV. | Su host `pjud-be7bd0ec.westus.cloudapp.azure[.]com` aparece también en Raiku. Existe un puente de infraestructura entre ambas publicaciones. |
 | [Raiku Solutions, 11-11-2026](https://raiku.cl/research/falso-cobro-tgr-azure-es) | Infraestructura de distribución y varios señuelos. | El host exacto de Documento Compartido revisado localmente figura en su lista pública. Es un nexo de infraestructura, no una atribución de actor. |
 | [Proofpoint, 12-11-2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) | Relación pública actor–malware. | Vincula TA2725 con FluxEngine; no vincula directamente nuestros artefactos con el operador. |
 
-**Resultado de la correlación:** confirmamos la coincidencia de tres componentes y del esquema de once campos de recolección publicado por ANCI con los SCT locales, además del host de Documento Compartido presente en Raiku. Esto sustenta un nexo de herramientas y distribución. **No atribuye todos los avisos al mismo operador.** La clasificación Mispadu/URSA del aviso oficial se conserva sin equipararla a FluxEngine. [Dictamen, comparación de hashes y fundamento de confianza](CORRELACION.md).
+**Resultado de la correlación:** ANCI coincide con el material local en tres componentes y un esquema de once campos de recolección. Kometa y Raiku comparten un host judicial exacto; Raiku y los correos locales comparten el host de Documento Compartido. El conjunto conecta los avisos con herramientas y distribución presentes en la evidencia aportada. La clasificación Mispadu/URSA del aviso oficial se conserva sin equipararla a FluxEngine. La identidad de operador se trata por separado. [Matriz de nexos y dictamen](CORRELACION.md).
 
 <img src="assets/correlacion.svg" width="100%" alt="Correlación: ANCI aporta tres componentes y el esquema de recolección coincidentes; Raiku un host de distribución; Proofpoint el vínculo contextual con TA2725. Dictamen de alta confianza para FluxEngine y baja para la atribución nominal de actor." />
 
@@ -52,6 +54,18 @@ La confianza expresa solidez de la evidencia; no equivale a severidad. Este avis
 El perfil público de TA2725 es de ciberdelincuencia con fines económicos, asociado a troyanos bancarios y herramientas de acceso remoto. Proofpoint documenta señuelos legales y financieros dirigidos a públicos de habla española y portuguesa. La evidencia local permite alertar sobre equipos Windows y usuarios de correo personal o corporativo en Chile; no permite extender la atribución a todos los mensajes con esas temáticas. [Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow), [L1–L3].
 
 El interés defensivo incluye cuentas bancarias, correo, documentos y aplicaciones accesibles desde el equipo comprometido. **ClaveÚnica, banca e intranets son servicios que conviene revisar si se utilizaron desde ese equipo; no son objetivos específicos demostrados de esta muestra.** Tampoco se acredita una vulneración de esos portales. [L1]
+
+### Modus operandi reportado y resultado observado
+
+| Conducta | Sustento | Estado en el caso analizado |
+| :--- | :--- | :--- |
+| Control remoto y captura/transmisión de pantalla | La investigación de FluxEngine publicada en ThreatFox describe control y transmisión de pantalla. | Malware identificado y artefactos de persistencia preservados; no se cuantificó captura o transmisión de pantalla. |
+| Robo de cookies de sesión y credenciales | Kometa describe este comportamiento para el malware de la campaña judicial que analiza; ANCI caracteriza su muestra como troyano bancario orientado al robo de credenciales. | **No confirmado ni descartado.** No se presenta como una función de la muestra local demostrada por análisis binario. |
+| Uso del buzón del usuario comprometido para distribuir nuevos mensajes | Correos originales correlacionados con auditoría de envío de Outlook. | **Observado:** distribución posterior a destinatarios internos y externos. La instalación en cada receptor y la automatización del envío son cuestiones distintas. |
+
+Fuentes de comportamiento: [ThreatFox — control y pantalla](https://threatfox.abuse.ch/ioc/2034973/), [Kometa — cookies y credenciales](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms), [ANCI — ACF26-01233](https://csirt.gob.cl/alertas/acf26-01233/), [L1–L2].
+
+La exposición potencial comprende sesiones o credenciales de **ClaveÚnica, banca, Microsoft, redes sociales e intranets** disponibles desde el equipo. La exfiltración de información y el robo de sesiones **no se confirmaron ni se descartaron**. Estas fuentes describen comportamiento y riesgo; no prueban acceso efectivo a cada uno de esos servicios en el incidente.
 
 ## Cadena de ataque
 
@@ -163,6 +177,8 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 **Revisión 1.2:** se emite el dictamen propio, se verifican y añaden doce hashes, dos dominios escritos en los SCT y la coincidencia de once campos de recolección con el aviso oficial. Se distinguen indicadores de la cadena, bloqueos preventivos y candidatos sin corroboración. Se mantiene ejecución de archivo malicioso, sin mecanismo ClickFix observado.
 
 **Corrección editorial 1.2.1:** se distingue expresamente la identificación de FluxEngine como malware de la atribución de actividad al actor TA2725 en el texto, los títulos y las imágenes.
+
+**Revisión 1.3:** se centra el alcance en correlacionar los avisos y la evidencia ya aportada. Se incorpora el host exacto compartido por Kometa y Raiku y se distingue comportamiento reportado, propagación observada e impacto no confirmado ni descartado.
 
 ---
 
