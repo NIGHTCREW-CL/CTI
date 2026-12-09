@@ -108,6 +108,6 @@ La investigación pública de FluxEngine describe control remoto y transmisión 
 
 El panel, los indicadores C2 y las muestras aportadas forman parte de la correlación efectuada. Su incorporación no equivale por sí sola a demostrar control por un actor nominal o transferencia de datos. Las consultas KQL se conservan como apoyo complementario, sin condicionar el resultado de correlación a su ejecución.
 
-Las cuatro consultas por hash realizadas a informes existentes de VirusTotal no devolvieron reportes y no se usaron como evidencia de atribución. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante. [Detalle de comportamiento y fuentes](README.md#modus-operandi-reportado-y-resultado-observado).
+Las cuatro consultas por hash realizadas a informes existentes de VirusTotal no devolvieron reportes y no se usaron como evidencia de atribución. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante. [Detalle de comportamiento y fuentes](ANALISIS-TECNICO.md#modus-operandi-reportado-y-resultado-observado).
 
 [Catálogo completo](CATALOGO-IOC.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Volver al aviso](README.md)

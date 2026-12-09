@@ -10,7 +10,7 @@ La reconstrucción distingue la cadena local, el mecanismo de FluxEngine descrit
 
 Se preservó el destino WebDAV, el intérprete y script, accesos directos, registro y actividad de ejecución. La distribución posterior está respaldada por MIME y auditoría de envío. El primer mensaje específico del equipo comprometido no se recuperó; la imagen de correo judicial del aviso corresponde a otra muestra de la línea. La instalación de FluxEngine en cada receptor no se deduce de la entrega de un correo.
 
-Las [imágenes saneadas del aviso](README.md#imágenes-de-los-correos) muestran los señuelos y el [diagrama de la cadena](assets/cadena.svg) resume las etapas. No contienen destinatarios ni identidades personales.
+Las [imágenes saneadas del aviso](README.md#evidencia-visual-y-correlación) muestran los señuelos y el [diagrama de la cadena](assets/cadena.svg) resume las etapas. No contienen destinatarios ni identidades personales.
 
 ## 2. Cadena de entrega y control reportada públicamente
 

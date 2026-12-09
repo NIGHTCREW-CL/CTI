@@ -33,7 +33,7 @@ Transformar información sobre amenazas en conocimiento útil para la prevenció
 
 | Fecha | Publicación |
 | :--- | :--- |
-| 08-12-2026 | [Phishing judicial en Chile: FluxEngine, infraestructura y actores candidatos](alertas/2026-12-08-fluxengine-chile/README.md) |
+| 08-12-2026 | [FluxEngine en Chile · aviso ejecutivo](alertas/2026-12-08-fluxengine-chile/README.md) |
 
 [Ver archivo de alertas](alertas/README.md). Los análisis distinguen evidencia, atribución y riesgos pendientes de confirmar.
 
