@@ -4,6 +4,6 @@ Análisis defensivos de NIGHT CREW con fuentes, niveles de confianza e indicador
 
 | Publicación | Alerta | Evaluación |
 | :--- | :--- | :--- |
-| 08-12-2026 | [Phishing judicial en Chile: malware FluxEngine y contexto de TA2725](2026-12-08-fluxengine-chile/README.md) | Identificación del malware: alta confianza; Documento Compartido presunto, media; operador local sin atribución nominal. |
+| 08-12-2026 | [Phishing judicial en Chile: FluxEngine, infraestructura y actores candidatos](2026-12-08-fluxengine-chile/README.md) | 162 observables, 29 TTPs y actores candidatos; malware identificado con alta confianza; atribución nominal delimitada. |
 
 [Volver a CTI](../README.md)

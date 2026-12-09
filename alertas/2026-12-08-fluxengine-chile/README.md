@@ -2,17 +2,27 @@
 
 <img src="assets/alerta.svg" width="100%" alt="NIGHT CREW: dictamen de atribución del phishing judicial en Chile. FluxEngine identificado con alta confianza; vínculo contextual con TA2725 de baja confianza." />
 
-**[Correlación](CORRELACION.md) · [Cadena e imágenes](#cadena-de-ataque) · [IOC](#indicadores-para-detección) · [Detección](deteccion.kql)**
+<p><strong><a href="CORRELACION.md">Correlación</a> · <a href="CATALOGO-IOC.md">Catálogo completo</a> · <a href="ACTORES-CANDIDATOS.md">Actores candidatos</a> · <a href="TTP-Y-CADENAS.md">TTPs y cadenas</a> · <a href="#imágenes-de-los-correos">Imágenes</a></strong></p>
 
 </div>
 
-# Phishing judicial en Chile: malware FluxEngine y contexto de TA2725
+# Phishing judicial en Chile: FluxEngine, infraestructura y actores candidatos
 
 **NIGHT CREW · Cyber Threat Intelligence**<br />
-**Publicado:** 8 de diciembre de 2026 · **Actualizado:** 9 de diciembre de 2026 · **Versión:** 1.3<br />
+**Publicado:** 8 de diciembre de 2026 · **Actualizado:** 9 de diciembre de 2026 · **Versión:** 1.4<br />
 **Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas revisadas:** 8 y 9 de diciembre de 2026.
 
 > **Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**.
+
+## Inteligencia consolidada · revisión 1.4
+
+**[162 indicadores y observables](CATALOGO-IOC.md)** · **[CSV completo](catalogo-indicadores.csv)** · **[29 TTPs y cadenas](TTP-Y-CADENAS.md)** · **[Actores candidatos](ACTORES-CANDIDATOS.md)** · **[Fuentes y dependencias](FUENTES.md)**
+
+El catálogo incluye 47 hashes —también componentes reutilizables debidamente separados—, 44 dominios/FQDN, 17 IP, cuatro pares IP/puerto y patrones de host, correo y entrega. Cada fila identifica procedencia, función, confianza, periodo y uso. Es una consolidación de las fuentes revisadas al 09-12-2026; no una lista de bloqueo universal ni todos los IOC mundiales de cada familia.
+
+**Nuevo nexo histórico:** el aviso oficial **ACF26-01178**, de septiembre, e **Intellroom** documentan `pjud[.]online` y `remoto[.]painelst[.]com`. El último nombre también figura en la resolución local preservada y en la investigación pública posterior de FluxEngine. Esto refuerza la relación de infraestructura entre las líneas judiciales descritas como Mispadu/URSA y el caso FluxEngine, sin declarar equivalencia de cargas ni identidad de operador. [ANCI](https://csirt.gob.cl/alertas/acf26-01178/), [Intellroom](https://github.com/intellroom/IoC/tree/6b275663138b2f50246002bf881b171553c479ef/Campaign/Phishing/PoderJudicial_Citacion_Mispadu), [dictamen ampliado](ACTORES-CANDIDATOS.md).
+
+**Candidatos analizados:** TA2725, Malteiro y Augmented Marauder / Water Saci; TA558 como alternativa secundaria. Water Saci también usa ramas por correo: la ausencia de ClickFix no lo excluye. La nueva correlación no permite asignar a uno de ellos autoría local con confianza media o alta.
 
 ## Antecedentes y aporte de NIGHT CREW
 
@@ -22,6 +32,8 @@ El phishing que suplanta al Poder Judicial ya había sido advertido por el **CSI
 
 | Antecedente público | Qué permite comparar | Resultado de la correlación |
 | :--- | :--- | :--- |
+| [CSIRT Nacional/ANCI, ACF26-01178, 03-09-2026](https://csirt.gob.cl/alertas/acf26-01178/) | Clasificación Mispadu, enlaces de entrega y hashes. | Publica `pjud[.]online` y el mismo host `remoto[.]painelst[.]com` preservado localmente por resolución. No demuestra una conexión local al C2. |
+| [Intellroom, 14-09-2026](https://github.com/intellroom/IoC/tree/6b275663138b2f50246002bf881b171553c479ef/Campaign/Phishing/PoderJudicial_Citacion_Mispadu) | Panel, dominios de fachada, IP históricas y ZIP. | Mismo host de panel; amplía la historia de infraestructura. Su clasificación Mispadu es una conclusión de la fuente basada principalmente en rutas y reportes públicos. |
 | [CSIRT Nacional/ANCI, ACF26-01233, 10-11-2026](https://csirt.gob.cl/alertas/acf26-01233/) | Phishing judicial clasificado allí como **Mispadu/URSA**, con hashes publicados. | Coinciden los bytes de un intérprete AutoIt y dos DLL auxiliares con los preservados localmente. El script principal tiene otro hash. Compartir componentes reutilizables no identifica al actor. |
 | [Poder Judicial, 10-11-2026](https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/150146) | Advertencia sobre correos de Estado Diario y suplantación del SII. | Confirma el antecedente de alertamiento; la temática compartida no demuestra una misma operación. |
 | [Kometa Labs, 25-10-2026](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Señuelo judicial, redirección y `search-ms:`/WebDAV. | Su host `pjud-be7bd0ec.westus.cloudapp.azure[.]com` aparece también en Raiku. Existe un puente de infraestructura entre ambas publicaciones. |
@@ -116,7 +128,7 @@ Fuentes: [ThreatFox — panel, registro del 19-11-2026](https://threatfox.abuse.
 
 ## Indicadores para detección
 
-**[26 indicadores clasificados en CSV](iocs.csv)** · **[12 hashes adicionales verificados](HASHES-ARTEFACTOS.md)** · **[Consultas KQL](deteccion.kql)**
+**[Catálogo ampliado: 162 valores en CSV](catalogo-indicadores.csv)** · **[26 indicadores locales y de referencia](iocs.csv)** · **[12 hashes adicionales verificados](HASHES-ARTEFACTOS.md)** · **[Consultas KQL](deteccion.kql)**
 
 | Tipo / función | Indicador desarmado | Uso y límite |
 | :--- | :--- | :--- |
@@ -132,9 +144,9 @@ Fuentes: [ThreatFox — panel, registro del 19-11-2026](https://threatfox.abuse.
 
 Los doce hashes adicionales corresponden a cinco ZIP, tres VBS y cuatro SCT. Se recalcularon contra los originales, conservando su asociación a cada etapa mediante referencias saneadas. No representan doce infecciones. [Inventario público de artefactos](HASHES-ARTEFACTOS.md).
 
-**Contexto separado:** [indicadores-contextuales.csv](indicadores-contextuales.csv) conserva los bloqueos preventivos, el dominio padre del panel y los candidatos sin corroboración primaria. `72[.]167[.]47[.]112` y `156[.]73[.]57[.]2`, bloqueados preventivamente en el caso, también figuran como C2 históricos de otra muestra en la investigación pública; no se declara comunicación local con ellos. [ThreatFox, muestra anterior](https://threatfox.abuse.ch/ioc/2034983/).
+**Contexto separado:** [indicadores-contextuales.csv](indicadores-contextuales.csv) conserva el origen de las medidas preventivas y los candidatos. El catálogo ampliado incorpora las corroboraciones públicas posteriores sin convertirlas en contactos locales demostrados. `72[.]167[.]47[.]112` y `156[.]73[.]57[.]2`, bloqueados preventivamente en el caso, también figuran como C2 históricos de otra muestra en la investigación pública; no se declara comunicación local con ellos. [ThreatFox, muestra anterior](https://threatfox.abuse.ch/ioc/2034983/).
 
-`drazicro[.]com[.]br` y sus nombres `ip`/`lurlsource` permanecen sin vínculo causal primario corroborado. La variante `pdf-ff3b2f9d.eastus2.cloudapp.azure[.]com` se mantiene fuera de las dos líneas de este aviso. Las direcciones remitentes permanecen bajo reserva: describen mensajes, no la identidad del atacante.
+`drazicro[.]com[.]br` y sus nombres `ip`/`lurlsource` permanecen sin vínculo causal primario corroborado. La variante `pdf-ff3b2f9d.eastus2.cloudapp.azure[.]com` se mantiene fuera de las dos líneas de este aviso. Las direcciones remitentes permanecen bajo reserva: describen mensajes, no la identidad del atacante. La variante WeTransfer se conserva en el catálogo público de distribución, con ese alcance y sin atribuirla automáticamente a FluxEngine.
 
 Los indicadores son históricos y no se comprobaron contra servidores del atacante. Las IP pueden reasignarse. **No bloquear en conjunto Azure, Cloudflare, Gmail, WeTransfer ni AutoIt** por esta alerta. Priorizar hashes maliciosos, FQDN exactos y comportamiento correlacionado; revisar vigencia y dependencias antes de aplicar bloqueos. Una resolución DNS aislada no acredita infección.
 
@@ -154,7 +166,7 @@ Referencia de respuesta: [Microsoft — recuperación de una cuenta de correo co
 
 ## Alcance, reservas y revisión
 
-Se contrastaron por separado líneas judiciales, de documentos compartidos, cotizaciones previsionales y facturas. Una de las líneas adicionales comparte un FQDN exacto con una investigación pública: esa coincidencia **no demuestra su carga útil ni su actor**. La otra carece de nexo técnico suficiente. Sus indicadores no se mezclan con los de FluxEngine en esta publicación.
+Se contrastaron por separado líneas judiciales, de documentos compartidos, cotizaciones previsionales y facturas. Una de las líneas adicionales comparte un FQDN exacto con una investigación pública: esa coincidencia **no demuestra su carga útil ni su actor**. La otra carece de nexo técnico suficiente. El catálogo ampliado conserva los valores del conjunto de distribución de Raiku con su clasificación propia; no los convierte en IOC de un implante FluxEngine confirmado.
 
 No se acredita robo de cookies, uso de ClaveÚnica, fraude bancario, transferencia de archivos, infección de destinatarios externos ni acceso indebido a otros buzones. Tampoco se descartan por completo mediante la evidencia disponible. Las referencias a esas consecuencias expresan riesgo para orientar la respuesta.
 
@@ -163,6 +175,8 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 ### Procedencia y referencias
 
 **Evidencia bajo reserva, generalizada para este aviso:** L1, artefactos locales de ejecución y persistencia y revisión forense final; L2, MIME de envíos posteriores correlacionados con auditoría del servicio; L3, correos entrantes y registros de entrega y clic de la línea Documento Compartido; L4, doce ZIP/VBS/SCT con hashes verificados y análisis estático de cuatro scriptlets. Se recalcularon hashes de los artefactos citados y se verificó la correlación de envíos. Los originales no se publican; el lector no puede reproducir íntegramente esa parte del análisis con este repositorio.
+
+**Registro completo:** [FUENTES.md](FUENTES.md), con referencias fijadas, dependencias y límites de cada fuente.
 
 **Fuentes públicas:**
 
@@ -177,6 +191,8 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 **Revisión 1.2:** se emite el dictamen propio, se verifican y añaden doce hashes, dos dominios escritos en los SCT y la coincidencia de once campos de recolección con el aviso oficial. Se distinguen indicadores de la cadena, bloqueos preventivos y candidatos sin corroboración. Se mantiene ejecución de archivo malicioso, sin mecanismo ClickFix observado.
 
 **Corrección editorial 1.2.1:** se distingue expresamente la identificación de FluxEngine como malware de la atribución de actividad al actor TA2725 en el texto, los títulos y las imágenes.
+
+**Revisión 1.4:** se incorporan ANCI ACF26-01178 e Intellroom, 162 observables consolidados, 47 hashes, las listas de distribución públicas, 29 mapeos ATT&CK y la comparación de actores candidatos. Los indicadores adicionales aportados se distinguen de los publicados por ANCI. Se preserva la diferencia entre malware, infraestructura y actor.
 
 **Revisión 1.3:** se centra el alcance en correlacionar los avisos y la evidencia ya aportada. Se incorpora el host exacto compartido por Kometa y Raiku y se distingue comportamiento reportado, propagación observada e impacto no confirmado ni descartado.
 

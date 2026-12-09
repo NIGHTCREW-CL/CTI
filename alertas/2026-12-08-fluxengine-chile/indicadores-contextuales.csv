@@ -1,15 +1,15 @@
 tipo,indicador_desarmado,clasificacion,fundamento,limite
-domain,pjud[.]online,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
-domain,pjud-pdf[.]lat,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
+domain,pjud[.]online,preventivo_local_y_entrega_publicada,A1;I2,Publicación externa corrobora función de entrega histórica; no demuestra contacto local.
+domain,pjud-pdf[.]lat,preventivo_local_y_entrega_publicada,K1,Dominio de entrega reportado por Kometa; contacto local no demostrado.
 domain,pjudctt[.]lat,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
 domain,pjud-portal[.]online,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
-domain,pjudportal[.]lat,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
-domain,oficinajudicialvirtual[.]online,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
+domain,pjudportal[.]lat,preventivo_local_y_entrega_publicada,K1;U1,Dominio reportado por Kometa; URL adicional aportada no es publicación oficial ANCI.
+domain,oficinajudicialvirtual[.]online,preventivo_local_y_entrega_publicada,A2,Aviso oficial contiene URL del dominio; no demuestra contacto local.
 domain,pjud-cl[.]online,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
 domain,pdf-unico[.]lat,bloqueo_preventivo_local,Incluido en la contencion documental,No acredita contacto local ni control por el operador; no se incluye como IOC local confirmado
 ipv4,72[.]167[.]47[.]112,bloqueo_preventivo_local_y_C2_historico_publico,https://threatfox.abuse.ch/ioc/2034983/,Referencia publica de otra muestra FluxEngine; comunicacion local no demostrada; IP reasignable
 ipv4,156[.]73[.]57[.]2,bloqueo_preventivo_local_y_C2_historico_publico,https://threatfox.abuse.ch/ioc/2034983/,Referencia publica de otra muestra FluxEngine; comunicacion local no demostrada; IP reasignable
-domain,painelst[.]com,dominio_padre_contextual,Dominio padre del host remoto.painelst.com,No equiparar todo el dominio con un endpoint C2 observado
+domain,painelst[.]com,dominio_padre_de_panel_publicado,I2;T2034971,Contexto de infraestructura publicada; separar host y periodo. No demuestra contacto local.
 fqdn,drazicro[.]com[.]br,candidato_sin_corrob_primaria,Analisis derivado no corroborado con primarios,No se atribuye al implante ni se incorpora a las consultas operativas
 fqdn,ip.drazicro[.]com[.]br,candidato_sin_corrob_primaria,Analisis derivado no corroborado con primarios,No se atribuye al implante ni se incorpora a las consultas operativas
 fqdn,lurlsource.drazicro[.]com[.]br,candidato_sin_corrob_primaria,Analisis derivado no corroborado con primarios,No se atribuye al implante ni se incorpora a las consultas operativas

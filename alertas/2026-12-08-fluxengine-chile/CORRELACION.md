@@ -1,6 +1,6 @@
 # Identificación del malware FluxEngine y contraste con el actor TA2725
 
-**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.3**
+**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.4**
 
 **Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la operación local permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. Este es nuestro juicio sobre la evidencia revisada.
 
@@ -53,9 +53,28 @@ Una línea adicional de cotizaciones comparte otro FQDN exacto con la lista de R
 
 Estos nexos conectan los avisos con las fases de entrega, implantación y control documentadas en el material aportado. Cada vínculo conserva su tipo: coincidencia binaria, infraestructura, comportamiento o relación actor–malware. No se cuentan todos como pruebas independientes de identidad del operador.
 
+## 2 bis. Septiembre: ANCI ACF26-01178 e Intellroom
+
+Se recuperó y leyó el aviso oficial [ACF26-01178](https://csirt.gob.cl/alertas/acf26-01178/), de 03-09-2026. Su tabla publica **`pjud[.]online` y `remoto[.]painelst[.]com`**, el hash del mismo intérprete AutoIt reutilizable y un acceso directo de hash distinto de los locales. La [investigación de Intellroom](https://github.com/intellroom/IoC/tree/6b275663138b2f50246002bf881b171553c479ef/Campaign/Phishing/PoderJudicial_Citacion_Mispadu), fechada 14-09, documenta el mismo host del panel y añade `painel[.]painelst[.]com`, dominios de fachada e IP históricas.
+
+| Nexo | Evidencia | Juicio |
+| :--- | :--- | :--- |
+| ANCI septiembre ↔ Intellroom | `pjud[.]online` y `remoto[.]painelst[.]com` exactos. | Alta confianza en coincidencia de infraestructura publicada. Las dos fuentes clasifican la actividad como Mispadu. |
+| Septiembre ↔ investigación FluxEngine de noviembre | Mismo FQDN `remoto[.]painelst[.]com`, ahora reportado por harperjohns como panel y host de carga FluxEngine. | Relación histórica del nombre confirmada entre informes. No prueba que el control administrativo permaneciera idéntico durante todo el periodo. |
+| Evidencia local ↔ host público | Resolución preservada del mismo nombre hacia `72[.]167[.]150[.]114`. | Coincidencia de infraestructura con el caso; resolución no equivale a sesión de control. |
+| Indicadores adicionales recibidos ↔ ACF26-01178 | El aporte contiene redirector Azure, dos IP y cinco hashes adicionales. | Esos detalles no aparecen en la tabla del aviso oficial. Se conservan bajo U1, sin atribuirlos a ANCI. |
+
+**Resultado:** se amplía el nexo desde componentes y diseño de entrega hasta un nombre de infraestructura exacto compartido entre las fuentes de septiembre, la investigación posterior de FluxEngine y el material local. Es un resultado más específico que compartir AutoIt, idioma o proveedor. No resuelve por sí solo la taxonomía Mispadu/URSA frente a FluxEngine ni asigna al actor el control de cada campaña.
+
+**Cronología documental:** septiembre, aviso ANCI e Intellroom; octubre, análisis de entrega de Kometa; noviembre, ACF26-01233, distribución de Raiku, repertorio de TA2725 publicado por Proofpoint, estudio FluxEngine en ThreatFox y evidencia local. Es una cronología de observaciones; no certifica actividad ininterrumpida.
+
+Los valores, fechas y funciones están en el [catálogo de 162 observables](CATALOGO-IOC.md). La [matriz de actores](ACTORES-CANDIDATOS.md) explica por qué este nuevo nexo fortalece la correlación técnica sin reemplazar TA2725 por un nombre alternativo con confianza injustificada.
+
 ## 3. Atribución de actor: juicio propio y confianza
 
 [Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) documenta que TA2725 utiliza FluxEngine. Valoramos esa referencia junto con el malware identificado, la infraestructura, el diseño de entrega y la correlación de componentes. El resultado es un **vínculo nominal de baja confianza**: ninguna de esas observaciones vincula de forma discriminante el control de esta operación con TA2725.
+
+Se contrastaron también **Malteiro** y **Augmented Marauder / Water Saci**, además de TA558 como alternativa secundaria. Ninguno obtiene confianza media o alta en autoría local mediante estas fuentes. [Comparación, anclas técnicas y motivación](ACTORES-CANDIDATOS.md).
 
 Las alternativas que aún encajan con la evidencia son:
 
@@ -63,7 +82,7 @@ Las alternativas que aún encajan con la evidencia son:
 - Operadores distintos que reutilizan bibliotecas, un empaquetado o un servicio de distribución.
 - Varias operaciones que comparten temática e infraestructura, sin un control común demostrado.
 
-La identificación local de FluxEngine no resuelve la diferencia con la clasificación Mispadu/URSA del aviso oficial. Resolverla requiere comparar las cargas maliciosas y su configuración, no solo el intérprete y las DLL auxiliares. Tampoco el diseño de una pantalla de acceso prueba el C2 ni identifica a su administrador.
+La identificación local de FluxEngine no resuelve la diferencia con la clasificación Mispadu/URSA del aviso oficial. La comparación de los indicadores y componentes disponibles no demuestra que ambas etiquetas correspondan a un mismo binario. Tampoco el diseño de una pantalla de acceso prueba el C2 ni identifica a su administrador.
 
 **Conclusiones sobre el malware, las campañas y el actor:**
 
@@ -91,4 +110,4 @@ El panel, los indicadores C2 y las muestras aportadas forman parte de la correla
 
 Las cuatro consultas por hash realizadas a informes existentes de VirusTotal no devolvieron reportes y no se usaron como evidencia de atribución. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante. [Detalle de comportamiento y fuentes](README.md#modus-operandi-reportado-y-resultado-observado).
 
-[Volver al aviso](README.md)
+[Catálogo completo](CATALOGO-IOC.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Volver al aviso](README.md)
