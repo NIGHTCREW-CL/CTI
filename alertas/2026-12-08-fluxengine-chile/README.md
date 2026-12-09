@@ -1,18 +1,34 @@
 <div align="center">
 
-<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW: alerta preventiva para Chile sobre phishing y FluxEngine. Alta confianza en la familia identificada; atribución local a TA2725 no confirmada." />
+<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW: evaluación del vínculo con TA2725. Phishing judicial y malware FluxEngine en Chile; atribución del actor no confirmada." />
 
-**[Cadena e imágenes](#cadena-de-ataque) · [IOC](#indicadores-para-detección) · [Detección](deteccion.kql) · [Respuesta](#qué-hacer)**
+**[Correlación](CORRELACION.md) · [Cadena e imágenes](#cadena-de-ataque) · [IOC](#indicadores-para-detección) · [Detección](deteccion.kql)**
 
 </div>
 
-# Alerta preventiva: phishing, FluxEngine y propagación desde correo corporativo en Chile
+# TA2725 y el phishing judicial en Chile: correlación con FluxEngine y límites de atribución
 
 **NIGHT CREW · Cyber Threat Intelligence**<br />
-**Publicado:** 8 de diciembre de 2026 · **Versión:** 1.0<br />
+**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.1<br />
 **Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas consultadas:** 8 de diciembre de 2026.
 
-> Un mensaje judicial o un supuesto documento compartido puede conducir a la ejecución de malware y al uso posterior del correo corporativo para distribuir nuevos señuelos. **Un remitente conocido y una autenticación de correo válida no garantizan que el contenido sea seguro.**
+> **Pregunta de inteligencia:** ¿qué relación existe entre las campañas de phishing judicial ya advertidas en Chile, la evidencia local de FluxEngine y el actor TA2725? Correlacionamos infraestructura, componentes y ejecución para distinguir un vínculo técnico de una atribución de operador.
+
+## Antecedentes y aporte de NIGHT CREW
+
+El phishing que suplanta al Poder Judicial ya había sido advertido por el **CSIRT Nacional/ANCI**, el propio Poder Judicial y otros investigadores. Este análisis aporta la correlación de esos antecedentes con evidencia de ejecución, persistencia y envíos posteriores; no presenta el señuelo como un descubrimiento de NIGHT CREW.
+
+| Antecedente público | Qué permite comparar | Resultado de la correlación |
+| :--- | :--- | :--- |
+| [CSIRT Nacional/ANCI, ACF26-01233, 10-11-2026](https://csirt.gob.cl/alertas/acf26-01233/) | Phishing judicial clasificado allí como **Mispadu/URSA**, con hashes publicados. | Coinciden los bytes de un intérprete AutoIt y dos DLL auxiliares con los preservados localmente. El script principal tiene otro hash. Compartir componentes reutilizables no identifica al actor. |
+| [Poder Judicial, 10-11-2026](https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/150146) | Advertencia sobre correos de Estado Diario y suplantación del SII. | Confirma el antecedente de alertamiento; la temática compartida no demuestra una misma operación. |
+| [Kometa Labs, 25-10-2026](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Señuelo judicial, redirección y `search-ms:`/WebDAV. | Compatibilidad de la entrega; no identifica por sí sola la carga o al operador de nuestra evidencia. |
+| [Raiku Solutions, 11-11-2026](https://raiku.cl/research/falso-cobro-tgr-azure-es) | Infraestructura de distribución y varios señuelos. | El host exacto de Documento Compartido revisado localmente figura en su lista pública. Es un nexo de infraestructura, no una atribución de actor. |
+| [Proofpoint, 12-11-2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) | Relación pública actor–malware. | Vincula TA2725 con FluxEngine; no vincula directamente nuestros artefactos con el operador. |
+
+**Resultado:** hay coincidencias técnicas comprobadas y una hipótesis de relación con TA2725 que merece seguimiento. **No se ha validado que todos esos avisos correspondan a la misma operación ni que TA2725 controle la cadena local.** La diferencia entre la clasificación Mispadu/URSA del aviso oficial y FluxEngine en la evidencia local se conserva como un punto abierto. [Ver comparación de hashes, hipótesis alternativas y criterios de atribución](CORRELACION.md).
+
+<img src="assets/correlacion.svg" width="100%" alt="Matriz visual de correlación: ANCI aporta tres componentes coincidentes; Raiku un host de distribución exacto; Proofpoint una relación entre TA2725 y FluxEngine. Ninguno demuestra por sí solo la identidad del operador local." />
 
 ## Evaluación principal
 
@@ -38,6 +54,12 @@ El perfil público de TA2725 es de ciberdelincuencia con fines económicos, asoc
 El interés defensivo incluye cuentas bancarias, correo, documentos y aplicaciones accesibles desde el equipo comprometido. **ClaveÚnica, banca e intranets son servicios que conviene revisar si se utilizaron desde ese equipo; no son objetivos específicos demostrados de esta muestra.** Tampoco se acredita una vulneración de esos portales. [L1]
 
 ## Cadena de ataque
+
+### Ejecución de archivo malicioso; ClickFix no observado
+
+La cadena reconstruida es **señuelo judicial → recurso WebDAV/ZIP → apertura de acceso directo o script → ejecución y persistencia del implante**. Corresponde a ejecución de archivo malicioso, consistente con [MITRE ATT&CK T1204.002](https://attack.mitre.org/techniques/T1204/002/). La evidencia revisada **no presenta instrucciones para copiar y pegar un comando** en Ejecutar, PowerShell o una consola: no clasificamos esta cadena como ClickFix. [L1]
+
+ClickFix induce al usuario a copiar, pegar y ejecutar código con una excusa de verificación o reparación; MITRE lo distingue en [T1204.004](https://attack.mitre.org/techniques/T1204/004/). Un CAPTCHA, un PDF falso o el señuelo judicial aislados no bastan para clasificar una cadena como ClickFix. Tampoco esa diferencia de técnica identifica al actor: otro conjunto de evidencias debe evaluarse por separado.
 
 <img src="assets/cadena.svg" width="100%" alt="Cadena documentada: señuelo judicial; acceso directo a archivo remoto por WebDAV; script e intérprete AutoIt; persistencia de FluxEngine; envíos posteriores por Outlook. El panel y protocolo C2 proceden de referencias públicas." />
 
@@ -122,10 +144,15 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 
 **Fuentes públicas:**
 
+- [CSIRT Nacional/ANCI — ACF26-01233](https://csirt.gob.cl/alertas/acf26-01233/), 10-11-2026. Antecedente oficial y comparación de componentes; su clasificación se conserva sin equipararla a FluxEngine.
+- [Poder Judicial — advertencia sobre correos fraudulentos](https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/150146), 10-11-2026. Antecedente de alertamiento institucional.
 - [Proofpoint — Europe’s Threat Landscape in 2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow), 12-11-2026. Relación documentada entre TA2725 y FluxEngine, motivación y contexto.
 - [Kometa Labs — Falso correo del Poder Judicial](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms), 25-10-2026. Señuelo judicial y abuso de mecanismos de Windows.
 - [Raiku Solutions — Falso cobro judicial TGR](https://raiku.cl/research/falso-cobro-tgr-azure-es), 11-11-2026, datos actualizados al 13-11. Señuelos e infraestructura de distribución; esa fuente no identifica la familia ni el C2.
 - [ThreatFox — remoto.painelst.com](https://threatfox.abuse.ch/ioc/2034971/) y [ThreatFox — 72.167.150.114:9000](https://threatfox.abuse.ch/ioc/2034973/), registros del 19-11-2026. Panel y protocolos reportados por el mismo investigador; no son dos corroboraciones independientes.
+- [MITRE ATT&CK — T1204.002](https://attack.mitre.org/techniques/T1204/002/) y [T1204.004](https://attack.mitre.org/techniques/T1204/004/). Distinción entre apertura de archivo y copia/pegado de código malicioso.
+
+**Revisión 1.1:** se incorpora el antecedente oficial, la comparación exacta de componentes y la separación expresa de ClickFix. Se centra la pregunta en la atribución a TA2725 y se mantienen las reservas sobre operador y exfiltración.
 
 ---
 

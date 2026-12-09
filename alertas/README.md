@@ -4,6 +4,6 @@ Análisis defensivos de NIGHT CREW con fuentes, niveles de confianza e indicador
 
 | Publicación | Alerta | Evaluación |
 | :--- | :--- | :--- |
-| 08-12-2026 | [Phishing, FluxEngine y propagación desde correo corporativo en Chile](2026-12-08-fluxengine-chile/README.md) | Alta confianza en la familia y en los envíos documentados; atribución local a TA2725 no confirmada. |
+| 08-12-2026 | [TA2725 y el phishing judicial en Chile: correlación con FluxEngine](2026-12-08-fluxengine-chile/README.md) | Cruce con avisos previos y componentes; ejecución de archivo, ClickFix no observado; atribución local no confirmada. |
 
 [Volver a CTI](../README.md)
