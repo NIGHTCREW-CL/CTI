@@ -1,13 +1,15 @@
 <div align="center">
-<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.7." />
+<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.8." />
 <p><a href="#cadena-de-ataque">Cadena</a> · <a href="#ttps-prioritarias">TTPs</a> · <a href="#ioc-prioritarios">IOC</a> · <a href="#recomendaciones">Recomendaciones</a> · <a href="#anexos-técnicos">Anexos</a></p>
 </div>
 
 # Phishing judicial en Chile
 
-**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.7**
+**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.8**
 
 A partir de **muestras extraídas de equipos controlados**, NIGHT CREW identificó **FluxEngine** y reconstruyó una cadena de phishing judicial, ejecución de archivos y persistencia. El análisis de los artefactos y registros asociados documenta distribución por correo mediante Outlook. La correlación con «Documento Compartido» tiene **confianza media**. [Evidencia y dictamen](ANALISIS-TECNICO.md).
+
+**Un mismo señuelo no implica una misma campaña.** Se distinguen las muestras FluxEngine, los avisos clasificados como Mispadu/URSA, la distribución Azure y las operaciones Casbaneiro/Horabot. ClickFix es una técnica; un RAT bancario es una carga, y ambos pueden coexistir. [Comparación de campañas y variantes](CAMPANAS-Y-VARIANTES.md).
 
 ## Perfil y dictamen de atribución
 
@@ -63,11 +65,11 @@ Los valores son históricos. Priorizar FQDN y comportamiento; las IP pueden reas
 ## Evidencia visual y correlación
 
 <details>
-<summary><strong>Ver correlación de investigaciones</strong></summary>
+<summary><strong>Ver campañas, variantes y nexos de investigación</strong></summary>
 
-<img src="assets/correlacion.svg" width="100%" alt="ANCI, Intellroom y ThreatFox comparten el host de panel; Kometa y Raiku conectan la distribución; La atribución nominal no está establecida; TA2725, Malteiro y Water Saci tienen confianza baja." />
+<img src="assets/correlacion.svg" width="100%" alt="Conjuntos de comparación: FluxEngine, avisos Mispadu/URSA, distribución Azure y Casbaneiro/Horabot. Un señuelo compartido no establece actor común; ClickFix y RAT bancario pueden coexistir." />
 
-ANCI e Intellroom documentan en septiembre el mismo host que la investigación posterior de FluxEngine. Kometa y Raiku conectan hosts de distribución. [Nexos y confianza](CORRELACION.md).
+Se documentan los nexos exactos sin fusionar todas las campañas. La atribución de BlueVoyant a Water Saci corresponde a su operación Casbaneiro/Horabot; no se traslada a estas muestras. [Comparación](CAMPANAS-Y-VARIANTES.md) · [Nexos técnicos](CORRELACION.md).
 
 </details>
 
@@ -90,7 +92,7 @@ ANCI e Intellroom documentan en septiembre el mismo host que la investigación p
 
 ## Anexos técnicos
 
-[Análisis y evidencias](ANALISIS-TECNICO.md) · [Correlación](CORRELACION.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [Catálogo IOC](CATALOGO-IOC.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Fuentes](FUENTES.md) · [KQL](deteccion.kql)
+[Campañas y variantes](CAMPANAS-Y-VARIANTES.md) · [Análisis y evidencias](ANALISIS-TECNICO.md) · [Correlación](CORRELACION.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [Catálogo IOC](CATALOGO-IOC.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Fuentes](FUENTES.md) · [KQL](deteccion.kql)
 
 **NIGHT CREW · Disciplina, rigor e integridad.** Investigación independiente basada en muestras extraídas de equipos controlados y fuentes públicas revisadas al 09-12-2026. Se omiten datos personales y detalles de los entornos de origen.
 

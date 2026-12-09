@@ -1,12 +1,12 @@
 # TTPs y cadenas de ataque
 
-**NIGHT CREW · ATT&CK Enterprise · 09-12-2026 · Versión 1.7**
+**NIGHT CREW · ATT&CK Enterprise · 09-12-2026 · Versión 1.8**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 
-La reconstrucción distingue la cadena reconstruida, el mecanismo de FluxEngine descrito públicamente y las ramas de distribución correlacionadas. No se ha demostrado explotación de una vulnerabilidad de software concreta, ni ejecución sin interacción del usuario. El abuso de protocolos y binarios legítimos forma parte de la cadena.
+La investigación distingue la cadena reconstruida, el mecanismo de FluxEngine descrito públicamente y las ramas de distribución correlacionadas. No se ha demostrado explotación de una vulnerabilidad de software concreta, ni ejecución sin interacción del usuario. El abuso de protocolos y binarios legítimos forma parte de la cadena.
 
-## 1. Cadena reconstruida reconstruida
+## 1. Cadena reconstruida
 
 **Señuelo judicial → acceso directo hacia ZIP remoto por WebDAV → archivo/script ejecutado mediante Windows Script Host → intérprete AutoIt firmado y renombrado más script → persistencia Run e inicio → envíos posteriores desde Outlook.** [L1–L4](FUENTES.md#l1)
 
@@ -32,6 +32,10 @@ Las [imágenes saneadas del aviso](README.md#evidencia-visual-y-correlación) mu
 Los otros 18 FQDN de Raiku se conservan completos en el catálogo, incluida la variante WeTransfer. Una rama adicional de cotizaciones coincide con otro FQDN y HELO; se clasifica como relación de distribución. La línea de facturas no tiene un nexo técnico suficiente. No se suman ambas como infecciones FluxEngine.
 
 **Sin ClickFix observado en la cadena reconstruida.** El mecanismo corresponde a [T1204.002](https://attack.mitre.org/techniques/T1204/002/), ejecución de un archivo. No se documenta el copiar/pegar código de [T1204.004](https://attack.mitre.org/techniques/T1204/004/). Water Saci también opera ramas por correo: este rasgo no lo descarta ni lo atribuye. [Comparación de actores](ACTORES-CANDIDATOS.md).
+
+## Campañas y operadores: límite de la correlación
+
+El señuelo judicial es reutilizable. Los conjuntos FluxEngine, Mispadu/URSA, distribución Azure y Casbaneiro/Horabot se mantienen diferenciados según su evidencia. Un mismo actor puede usar varias cadenas y actores distintos pueden compartir una técnica. La similitud no demuestra que se haya buscado confundir investigadores. [Comparación de conjuntos y mecanismos](CAMPANAS-Y-VARIANTES.md).
 
 ## 4. Matriz de técnicas
 

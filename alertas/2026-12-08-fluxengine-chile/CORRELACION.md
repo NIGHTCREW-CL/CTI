@@ -1,6 +1,6 @@
 # Correlación técnica y dictamen de atribución
 
-**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.7**
+**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.8**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 
@@ -9,6 +9,10 @@ El estudio utiliza muestras extraídas de equipos controlados, artefactos y regi
 La identificación del malware, la relación entre campañas y la identidad de quien las controla son conclusiones diferentes. El nombre TA2725 corresponde al actor; FluxEngine corresponde al malware. La confianza se asigna por cada afirmación.
 
 **Alcance de esta revisión:** correlacionar las alertas de ANCI y las investigaciones de Kometa, Raiku y Proofpoint con el material ya suministrado: correos, muestras, persistencia, panel y C2. La validación de controles de detección en un tenant es una actividad distinta y no es requisito de este análisis.
+
+## Campañas y operadores: límite de la correlación
+
+El señuelo judicial es reutilizable. Los conjuntos FluxEngine, Mispadu/URSA, distribución Azure y Casbaneiro/Horabot se mantienen diferenciados según su evidencia. Un mismo actor puede usar varias cadenas y actores distintos pueden compartir una técnica. La similitud no demuestra que se haya buscado confundir investigadores. [Comparación de conjuntos y mecanismos](CAMPANAS-Y-VARIANTES.md).
 
 ## 1. Componentes coincidentes con el aviso oficial
 

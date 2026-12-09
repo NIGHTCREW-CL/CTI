@@ -1,6 +1,6 @@
 # Hashes adicionales de la cadena judicial
 
-**NIGHT CREW · Revisión 1.7 · 08-12-2026**
+**NIGHT CREW · Revisión 1.8 · 08-12-2026**
 
 Se verificaron doce SHA-256 de muestras extraídas de equipos controlados contra los bytes preservados. Los códigos siguientes sustituyen rutas, nombres de archivo y equipos de origen; la asociación completa permanece bajo reserva. No se publican muestras ejecutables.
 

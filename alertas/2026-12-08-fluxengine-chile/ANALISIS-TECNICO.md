@@ -1,12 +1,16 @@
 # Análisis de muestras y trazabilidad técnica
 
-**NIGHT CREW · 09-12-2026 · Revisión 1.7**
+**NIGHT CREW · 09-12-2026 · Revisión 1.8**
 
 ## Alcance y procedencia
 
 Esta investigación se basa en **muestras extraídas de equipos controlados**, artefactos preservados, mensajes analizados y registros técnicos asociados. Se correlacionan con publicaciones de ANCI/CSIRT Nacional, Intellroom, Kometa, Raiku, Proofpoint y harperjohns. Se generalizan los detalles de los entornos de origen y se omiten identidades, direcciones personales y datos institucionales.
 
 La extracción y revisión del material no equivale a una detonación de malware. Durante esta revisión no se ejecutaron muestras ni se interactuó con servidores del atacante. Las observaciones de registros preservados, el comportamiento presente en código y los resultados publicados por terceros se identifican por separado.
+
+## Campañas y operadores: límite de la correlación
+
+El señuelo judicial es reutilizable. Los conjuntos FluxEngine, Mispadu/URSA, distribución Azure y Casbaneiro/Horabot se mantienen diferenciados según su evidencia. Un mismo actor puede usar varias cadenas y actores distintos pueden compartir una técnica. La similitud no demuestra que se haya buscado confundir investigadores. [Comparación de conjuntos y mecanismos](CAMPANAS-Y-VARIANTES.md).
 
 ## Identificación y cadena reconstruida
 

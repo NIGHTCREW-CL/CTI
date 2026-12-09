@@ -277,6 +277,15 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 La confianza de atribución de las muestras es **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**; el actor atribuido permanece no establecido. La confianza alta que BlueVoyant publica se refiere a su conjunto Casbaneiro/Horabot. [Dictamen y matriz de evidencia](ACTORES-CANDIDATOS.md).
 
+<a id="kas1"></a>
+### KAS1 · Kaspersky / Securelist: cadena Horabot
+
+**Consulta:** 09-12-2026.
+
+**Referencia:** [How we uncovered a Horabot campaign and how you can detect this malware](https://securelist.com/horabot-campaign/119033/).
+
+**Alcance:** investigación externa con falso CAPTCHA que induce a pegar y ejecutar un comando, etapas de scripts y carga bancaria. Se compara su mecanismo; no se incorpora como evidencia de ClickFix en las muestras FluxEngine ni como atribución nominal de estas. [Comparación de campañas](CAMPANAS-Y-VARIANTES.md).
+
 ## Evitar doble conteo
 
 - Los catorce registros ThreatFox pertenecen al mismo investigador. Su relación nominal con TA2725 remite a Proofpoint.

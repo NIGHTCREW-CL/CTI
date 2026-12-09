@@ -1,10 +1,14 @@
 # Actores candidatos y dictamen de atribución
 
-**NIGHT CREW · 09-12-2026 · Versión 1.7**
+**NIGHT CREW · 09-12-2026 · Versión 1.8**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 
 **Dictamen: actor atribuido no establecido.** La confianza de atribución de las muestras es **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**. Ninguno se presenta como responsable confirmado. La identificación de FluxEngine tiene confianza alta; la relación operativa con «Documento Compartido», confianza media. Son afirmaciones distintas.
+
+## Campañas y operadores: límite de la correlación
+
+El señuelo judicial es reutilizable. Los conjuntos FluxEngine, Mispadu/URSA, distribución Azure y Casbaneiro/Horabot se mantienen diferenciados según su evidencia. Un mismo actor puede usar varias cadenas y actores distintos pueden compartir una técnica. La similitud no demuestra que se haya buscado confundir investigadores. [Comparación de conjuntos y mecanismos](CAMPANAS-Y-VARIANTES.md).
 
 ## Matriz de atribución de las muestras
 

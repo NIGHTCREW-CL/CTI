@@ -1,12 +1,14 @@
 # Catálogo consolidado de indicadores y observables
 
-**NIGHT CREW · Corte de investigación: 09-12-2026 · Versión 1.7**
+**NIGHT CREW · Corte de investigación: 09-12-2026 · Versión 1.8**
 
 **162 valores únicos**, con fuente, función, estado, uso y límites: [descargar CSV completo](catalogo-indicadores.csv). Incluye los 26 indicadores del inventario de muestras, los 14 contextuales y los valores de las fuentes correlacionadas. Una fila puede reunir varias fuentes; no equivale a una infección ni a una prueba independiente.
 
 El alcance es el phishing judicial chileno, Documento Compartido y la infraestructura relacionada en las fuentes revisadas. No representa todos los IOC existentes de Mispadu, de FluxEngine o de cada actor en el mundo. Los dominios de las ramas públicas de Azure se conservan como distribución; no se asigna FluxEngine a todo ese conjunto. [Registro y dependencias de las fuentes](FUENTES.md).
 
 La confianza de cada observable describe su identidad, función o relación técnica según la fuente. **No es una calificación de atribución de actor.** El dictamen nominal está en la [matriz de atribución](ACTORES-CANDIDATOS.md).
+
+El catálogo conserva conjuntos con relaciones de distinto alcance: no todos los valores identifican una misma carga u operador. [Campañas y variantes](CAMPANAS-Y-VARIANTES.md).
 
 ## Uso de los datos
 
