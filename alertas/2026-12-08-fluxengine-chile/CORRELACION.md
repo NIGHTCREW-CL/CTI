@@ -1,10 +1,10 @@
-# Identificación del malware FluxEngine y contraste con el actor TA2725
+# Correlación técnica y dictamen de atribución
 
-**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.6**
+**NIGHT CREW · Actualizado 09-12-2026 · Revisión 1.7**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 
-**Dictamen de NIGHT CREW:** identificamos el **malware FluxEngine con alta confianza** en la cadena judicial investigada. **TA2725 es el actor de referencia en la inteligencia pública**, pero el operador de la actividad representada por las muestras permanece sin atribución nominal. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. Este es nuestro juicio sobre la evidencia revisada.
+**Dictamen de NIGHT CREW:** identificación de **FluxEngine: alta**; relación operativa con **Documento Compartido: media**; atribución nominal: **no establecida**, con confianza **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**. [Matriz única de atribución y fundamento](ACTORES-CANDIDATOS.md).
 
 La identificación del malware, la relación entre campañas y la identidad de quien las controla son conclusiones diferentes. El nombre TA2725 corresponde al actor; FluxEngine corresponde al malware. La confianza se asigna por cada afirmación.
 
@@ -72,31 +72,19 @@ Se recuperó y leyó el aviso oficial [ACF26-01178](https://csirt.gob.cl/alertas
 
 Los valores, fechas y funciones están en el [catálogo de 162 observables](CATALOGO-IOC.md). La [matriz de actores](ACTORES-CANDIDATOS.md) explica por qué este nuevo nexo fortalece la correlación técnica sin reemplazar TA2725 por un nombre alternativo con confianza injustificada.
 
-## 3. Atribución de actor: juicio propio y confianza
+## 3. Dictamen único de atribución
 
-[Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) documenta que TA2725 utiliza FluxEngine. Valoramos esa referencia junto con el malware identificado, la infraestructura, el diseño de entrega y la correlación de componentes. El resultado es un **vínculo nominal de baja confianza**: ninguna de esas observaciones vincula de forma discriminante el control de esta operación con TA2725.
-
-Se contrastaron también **Malteiro** y **Augmented Marauder / Water Saci**, además de TA558 como alternativa secundaria. Ninguno obtiene confianza media o alta en autoría de las campañas analizadas mediante estas fuentes. [Comparación, anclas técnicas y motivación](ACTORES-CANDIDATOS.md).
-
-Las alternativas que aún encajan con la evidencia son:
-
-- Una misma operación con distintas versiones, cargas o clasificaciones analíticas.
-- Operadores distintos que reutilizan bibliotecas, un empaquetado o un servicio de distribución.
-- Varias operaciones que comparten temática e infraestructura, sin un control común demostrado.
-
-La identificación de FluxEngine mediante muestras no resuelve la diferencia con la clasificación Mispadu/URSA del aviso oficial. La comparación de los indicadores y componentes disponibles no demuestra que ambas etiquetas correspondan a un mismo binario. Tampoco el diseño de una pantalla de acceso prueba el C2 ni identifica a su administrador.
-
-**Conclusiones sobre el malware, las campañas y el actor:**
-
-| Aspecto analizado | Dictamen de NIGHT CREW | Confianza |
+| Afirmación evaluada | Resultado | Confianza |
 | :--- | :--- | :--- |
-| Malware identificado en la cadena judicial | FluxEngine. | Alta en la identificación del malware. |
-| Distribución mediante cliente de correo | Emisión autenticada documentada en los registros asociados. | Alta en el vínculo y la emisión; no identifica quién operaba la sesión. |
-| Totalidad de Documento Compartido bajo el mismo operador | Relación operativa presunta por host, señuelo y distribución posterior. | Media. |
-| Material analizado y aviso ACF26-01233 | Componentes compartidos y esquema de recolección coincidente. | Alta para esas coincidencias; identidad de operación no establecida. |
-| TA2725 como autor de la actividad representada por las muestras | Vínculo contextual; no asignamos autoría nominal. | Baja en el vínculo. |
+| Identificación del malware en las muestras extraídas | FluxEngine. | **Alta** |
+| Relación operativa con Documento Compartido | Presunta, sustentada en infraestructura y distribución. | **Media** |
+| Atribución de las muestras a TA2725 | No establecida. | **Baja** |
+| Atribución de las muestras a Malteiro | No establecida. | **Baja** |
+| Atribución de las muestras a Augmented Marauder / Water Saci | No establecida. | **Baja** |
 
-No elevamos la confianza por acumular indicadores que proceden del mismo paquete o del mismo investigador. Tampoco interpretamos que Mispadu y FluxEngine aparezcan en el repertorio público de TA2725 como prueba de que cada muestra de esas familias le pertenece.
+La [matriz de atribución](ACTORES-CANDIDATOS.md) reúne para cada candidato la evidencia favorable, el límite determinante y las fuentes. Proofpoint vincula TA2725 con FluxEngine; MITRE sitúa a Malteiro en el ecosistema Mispadu/MaaS; BlueVoyant atribuye un conjunto Casbaneiro/Horabot diferente a Water Saci. Ninguna de esas relaciones sustituye una atribución de las muestras analizadas.
+
+Los nexos de infraestructura y componentes detallados arriba sustentan correlación técnica. Siguen siendo compatibles con reutilización de herramientas, servicios de distribución compartidos o cambios de operador. No se cuentan como demostración automática de control exclusivo por un actor.
 
 ## 4. Distinción de ClickFix
 

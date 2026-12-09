@@ -1,22 +1,22 @@
 <div align="center">
-<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.6." />
+<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.7." />
 <p><a href="#cadena-de-ataque">Cadena</a> · <a href="#ttps-prioritarias">TTPs</a> · <a href="#ioc-prioritarios">IOC</a> · <a href="#recomendaciones">Recomendaciones</a> · <a href="#anexos-técnicos">Anexos</a></p>
 </div>
 
 # Phishing judicial en Chile
 
-**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.6**
+**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.7**
 
 A partir de **muestras extraídas de equipos controlados**, NIGHT CREW identificó **FluxEngine** y reconstruyó una cadena de phishing judicial, ejecución de archivos y persistencia. El análisis de los artefactos y registros asociados documenta distribución por correo mediante Outlook. La correlación con «Documento Compartido» tiene **confianza media**. [Evidencia y dictamen](ANALISIS-TECNICO.md).
 
-## Perfil y atribución
+## Perfil y dictamen de atribución
 
 | Elemento | Evaluación |
 | :--- | :--- |
 | **Malware** | **FluxEngine**, RAT bancario. Identificación mediante muestras de **alta confianza**. |
-| **Actor** | **TA2725**, referencia pública vinculada a FluxEngine por [Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow). **Atribución de las campañas analizadas no establecida; vínculo de baja confianza.** |
+| **Actor atribuido** | **No establecido.** La evidencia permite identificar el malware y relacionar infraestructura. |
 | **Motivación y exposición** | Contexto económico: credenciales, acceso bancario y sesiones. Expone equipos Windows y correo personal o corporativo en Chile. |
-| **Candidatos alternativos** | Malteiro y Augmented Marauder / Water Saci; sin atribución nominal de confianza media o alta sustentada. [Comparación](ACTORES-CANDIDATOS.md). |
+| **Confianza de atribución** | **Baja** para **TA2725**, **Malteiro** y **Augmented Marauder / Water Saci**. [Evidencia y valoración por candidato](ACTORES-CANDIDATOS.md). |
 
 El control remoto y la captura de pantalla están descritos en la investigación pública de FluxEngine. Otros análisis de las campañas describen robo de cookies y credenciales. **La extracción de información y el robo de sesiones en los entornos analizados no se confirmaron ni se descartaron.** ClaveÚnica, banca, Microsoft e intranets representan exposición potencial, sin acceso efectivo acreditado.
 
@@ -65,7 +65,7 @@ Los valores son históricos. Priorizar FQDN y comportamiento; las IP pueden reas
 <details>
 <summary><strong>Ver correlación de investigaciones</strong></summary>
 
-<img src="assets/correlacion.svg" width="100%" alt="ANCI, Intellroom y ThreatFox comparten el host de panel; Kometa y Raiku conectan la distribución; Proofpoint aporta la referencia TA2725–FluxEngine. La identidad del operador de las campañas analizadas no está establecida." />
+<img src="assets/correlacion.svg" width="100%" alt="ANCI, Intellroom y ThreatFox comparten el host de panel; Kometa y Raiku conectan la distribución; La atribución nominal no está establecida; TA2725, Malteiro y Water Saci tienen confianza baja." />
 
 ANCI e Intellroom documentan en septiembre el mismo host que la investigación posterior de FluxEngine. Kometa y Raiku conectan hosts de distribución. [Nexos y confianza](CORRELACION.md).
 

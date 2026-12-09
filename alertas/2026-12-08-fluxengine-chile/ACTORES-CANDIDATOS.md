@@ -1,40 +1,53 @@
-# Actores candidatos y juicio de atribución
+# Actores candidatos y dictamen de atribución
 
-**NIGHT CREW · 09-12-2026 · Versión 1.6**
+**NIGHT CREW · 09-12-2026 · Versión 1.7**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 
-**Resultado:** la nueva correlación refuerza la relación histórica entre el phishing judicial chileno y la infraestructura `painelst[.]com`. No identifica de forma suficiente a su operador nominal. **TA2725 continúa siendo la referencia pública más directa para FluxEngine**. **Malteiro es un candidato relevante para el ecosistema Mispadu/URSA**; **Augmented Marauder / Water Saci** es una alternativa por su cadena bancaria y propagación por correo. Ninguno obtiene confianza media o alta como autor del conjunto de muestras analizadas mediante las fuentes revisadas.
+**Dictamen: actor atribuido no establecido.** La confianza de atribución de las muestras es **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**. Ninguno se presenta como responsable confirmado. La identificación de FluxEngine tiene confianza alta; la relación operativa con «Documento Compartido», confianza media. Son afirmaciones distintas.
 
-La confianza alta en un malware, una coincidencia de infraestructura o la atribución de otro incidente no se transfiere automáticamente al nombre del actor. No se declara que estos nombres sean alias entre sí ni que representen necesariamente organizaciones independientes: son conjuntos de actividad definidos por fuentes distintas.
+## Matriz de atribución de las muestras
 
-## Comparación de candidatos
+La columna de confianza siguiente corresponde exclusivamente a **quién opera las campañas representadas por las muestras analizadas**. No es la confianza que otro investigador asignó a una operación diferente.
 
-| Candidato | Evidencia pública relevante | Relación concreta con este material | Juicio de NIGHT CREW |
-| :--- | :--- | :--- | :--- |
-| **TA2725** | Proofpoint incluye FluxEngine, Mispadu/Ursa Loader y otras familias en su repertorio; describe motivación económica, señuelos legales y entrega georrestringida. | FluxEngine identificado en el material analizado; cadenas judiciales compatibles. La fuente de actor no ofrece hashes o configuración que identifiquen al operador de las campañas analizadas. | **Hipótesis nominal principal; confianza baja en autoría de las campañas analizadas.** Referencia directa actor–malware, no atribución de cada despliegue. [P1](FUENTES.md#p1) |
-| **Malteiro — G1026** | MITRE documenta operación y distribución de Mispadu mediante MaaS. ANCI clasifica sus avisos como Mispadu/URSA; Intellroom relaciona esa clasificación con el mismo dominio de panel. | ANCI ACF26-01178, Intellroom y el material analizado comparten el nombre exacto `remoto[.]painelst[.]com`. Es un puente técnico más específico que el señuelo o el uso de AutoIt. | **Candidato del ecosistema; confianza baja en autoría de las campañas analizadas.** No se acredita que el proveedor MaaS, un cliente o un distribuidor sea quien controla este despliegue. [M1](FUENTES.md#m1), [A1](FUENTES.md#a1), [I1](FUENTES.md#i1) |
-| **Augmented Marauder / Water Saci** | BlueVoyant atribuye con alta confianza su operación a partir de Casbaneiro/Metamorfo. Describe Horabot, Outlook y ramas por correo, WhatsApp y ClickFix. | Coinciden señuelo judicial, scripts, AutoIt y reutilización del correo de la víctima. El material analizado no demuestra el mismo payload Casbaneiro ni su configuración característica. | **Alternativa conductual; confianza baja en autoría de las campañas analizadas.** La ausencia de ClickFix no lo excluye: también usa correo. La alta confianza de BlueVoyant corresponde a su investigación. [B1](FUENTES.md#b1) |
-| **TA558** | Campañas de RAT y phishing dirigidas a América Latina documentadas por Positive Technologies. | Coincidencias generales de región, correo y scripts; sin nexo específico demostrado con el panel o los artefactos analizados. | **Candidato secundario sin soporte discriminante.** No mejora la atribución frente a los anteriores. [Investigación de Positive Technologies](https://global.ptsecurity.com/en/research/pt-esc-threat-intelligence/steganoamor-campaign-ta558-mass-attacking-companies-and-public-institutions-all-around-the-world/) |
+| Candidato | Confianza para atribuir las muestras | Evidencia que respalda la hipótesis | Límite determinante | Fuentes |
+| :--- | :--- | :--- | :--- | :--- |
+| **TA2725** | **Baja** | Proofpoint incluye FluxEngine en su repertorio. Coinciden familia identificada, señuelos legales y contexto de entrega. | La relación pública actor–familia no identifica al operador de estas muestras. No se ha demostrado una configuración o infraestructura de control exclusiva que resuelva esa identidad. | [Proofpoint / P1](FUENTES.md#p1) |
+| **Malteiro — G1026** | **Baja** | MITRE lo vincula con la operación y distribución de Mispadu. ANCI e Intellroom clasifican actividad judicial como Mispadu; el host `remoto[.]painelst[.]com` conecta esos informes con la investigación de FluxEngine. | La coincidencia de infraestructura y el ecosistema MaaS no distinguen proveedor, cliente o distribuidor. Tampoco demuestran equivalencia binaria Mispadu–FluxEngine. | [MITRE / M1](FUENTES.md#m1), [ANCI / A1](FUENTES.md#a1), [Intellroom / I1](FUENTES.md#i1) |
+| **Augmented Marauder / Water Saci** | **Baja** | BlueVoyant documenta señuelos judiciales, AutoIt y propagación por Outlook en una operación Casbaneiro/Horabot. | En estas muestras no se han demostrado el payload Casbaneiro ni las anclas de implementación de aquel estudio: semilla `99521487` y exportación `B080723_N`. El parecido de cadena no identifica al actor. | [BlueVoyant / B1](FUENTES.md#b1) |
 
-**Motivación:** el contexto de TA2725, Malteiro y las cadenas Casbaneiro es económico: acceso bancario, credenciales y monetización de cuentas o del acceso. Para el conjunto de muestras analizadas se confirma compromiso y distribución posterior; no se acredita un retiro bancario, venta de información o explotación efectiva de una cuenta financiera.
+**TA558** se consideró como referencia de phishing y RAT en la región, pero las fuentes revisadas no aportan un nexo específico con el panel o los artefactos analizados. No se incluye entre las tres hipótesis principales. [Investigación de Positive Technologies](https://global.ptsecurity.com/en/research/pt-esc-threat-intelligence/steganoamor-campaign-ta558-mass-attacking-companies-and-public-institutions-all-around-the-world/).
 
-## Qué aporta Intellroom
+## Qué atribuye cada fuente y a qué conjunto
 
-La [investigación de Intellroom](https://github.com/intellroom/IoC/tree/6b275663138b2f50246002bf881b171553c479ef/Campaign/Phishing/PoderJudicial_Citacion_Mispadu) documenta en septiembre `pjud[.]online`, `remoto[.]painelst[.]com` y `painel[.]painelst[.]com`. Añade `pdf-acess[.]online`, `kucoins-signin[.]com`, tres IP históricas y un ZIP identificado por hash. Los valores están incorporados al [catálogo](CATALOGO-IOC.md) con su procedencia.
-
-Su clasificación de Mispadu se sustenta principalmente en rutas de entrega contrastadas con ANY.RUN y reportes públicos de sandbox. No es una comparación propia de código con las muestras de esta investigación. Sus observaciones de TLS y resolución respaldan una relación de infraestructura; compartir certificado o dirección no prueba el mismo servidor físico, exclusividad de una IP ni identidad del administrador.
-
-Esto permite sostener con **alta confianza la coincidencia del nombre de infraestructura** entre fuentes y periodos. La continuidad del control por una misma persona o grupo sigue siendo una inferencia: no se hereda la atribución a Malteiro por encadenar «misma ruta → Mispadu → operador de Mispadu».
-
-## Anclas que distinguen las hipótesis
-
-| Conjunto técnico | Anclas documentadas | Estado en nuestra correlación |
+| Fuente | Afirmación de la fuente | Aplicación en esta investigación |
 | :--- | :--- | :--- |
-| FluxEngine / FluxBanker según harperjohns | Registro `Software\FluxEngine\Desktop`, cargador `dhlib.dll` / `InitModule`, contenedor AES, configuración mediante API de Cloudflare, cliente TCP 9000/9002. | Coincidencias de familia y panel; las características de código y protocolos son reportadas públicamente, no todas demostradas en la muestra del conjunto analizado. [T2034978](FUENTES.md#t2034978), [T2034982](FUENTES.md#t2034982) |
-| Mispadu/URSA de los avisos ANCI | Hashes publicados, distribución judicial y esquema de once campos de `registrar.php`. | Coincidencia exacta de tres componentes auxiliares, estructura de SCT y host del panel en el aviso de septiembre. No se declara equivalencia binaria con FluxEngine. [A1](FUENTES.md#a1), [A2](FUENTES.md#a2), [L4](FUENTES.md#l4) |
-| Casbaneiro/Horabot de BlueVoyant | Carga Casbaneiro, contenedores `.ia`/`.at`, semilla `99521487` y exportación `B080723_N`. | No demostradas en el material analizado. Son discriminadores de comparación, **no IOC del conjunto de muestras analizadas** ni una solicitud de nueva adquisición. [B1](FUENTES.md#b1) |
+| **Proofpoint** | TA2725 utiliza FluxEngine y otras familias bancarias. | Asociación pública actor–malware. No es una atribución de las muestras extraídas por NIGHT CREW. |
+| **MITRE / SCILabs** | Malteiro opera y distribuye Mispadu mediante MaaS. | Contexto del ecosistema. MITRE cita SCILabs: ambos no se cuentan como dos corroboraciones independientes. |
+| **BlueVoyant** | Atribuye **su operación Casbaneiro/Horabot** a Augmented Marauder / Water Saci con confianza alta. | Esa confianza pertenece al conjunto estudiado por BlueVoyant. La valoración de nuestras muestras sigue siendo **baja** para ese candidato. |
+| **ANCI / Intellroom** | Clasifican su actividad judicial como Mispadu y documentan infraestructura. | Se conservan esa clasificación y sus observables; no se hereda una identidad de operador por la etiqueta de familia. |
+| **harperjohns / ThreatFox** | Relaciona FluxEngine con un panel, cargadores y cliente. Señala que el paso nominal a TA2725 es por el nombre del malware. | Aporta evidencia de familia e infraestructura. No constituye una segunda atribución nominal independiente de Proofpoint. |
 
-El análisis ya realizado permite publicar la cadena y sus indicadores sin exigir pruebas nuevas en un tenant. Con la evidencia disponible, el resultado defendible es una relación técnica fuerte entre los avisos y la infraestructura, junto con hipótesis nominales delimitadas. La falta de un nombre con confianza alta no reduce la necesidad de contener un RAT bancario identificado.
+Fuentes: [P1](FUENTES.md#p1), [M1](FUENTES.md#m1), [B1](FUENTES.md#b1), [A1](FUENTES.md#a1), [I1](FUENTES.md#i1), [T2034971](FUENTES.md#t2034971).
 
-[Catálogo completo](CATALOGO-IOC.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Correlación](CORRELACION.md) · [Volver al aviso](README.md)
+## Base técnica del dictamen
+
+| Observación | Qué permite sostener | Qué no resuelve |
+| :--- | :--- | :--- |
+| Muestras, registro FluxEngine, intérprete/script y persistencia | Identificación de **FluxEngine: alta**. | Identidad nominal del operador. |
+| `remoto[.]painelst[.]com` en ANCI, Intellroom, ThreatFox y artefactos preservados | Coincidencia histórica de infraestructura documentada. | Control común e ininterrumpido por un actor concreto. |
+| Tres componentes auxiliares idénticos y once campos de perfilador coincidentes con ANCI | Reutilización de componentes y diseño de entrega. | Exclusividad de herramientas o igualdad de todos los payloads. |
+| Host exacto de Documento Compartido y registros de distribución asociados | **Relación operativa: media**. | La carga de cada entrega y el operador de cada campaña. |
+| Apertura de archivos y scripts en la secuencia reconstruida | Ejecución de archivo malicioso; ClickFix no observado. | Excluir a Water Saci, que también mantiene ramas por correo. |
+
+La motivación económica resulta del contexto de las familias y actores publicados. Los registros asociados documentan distribución por correo; no prueban un retiro bancario, venta de información o robo efectivo de una sesión.
+
+## Criterio de confianza
+
+**Alta** indica evidencia directa y convergente para la afirmación evaluada. **Media** indica una relación técnica sustentada con alternativas relevantes todavía abiertas. **Baja** indica una hipótesis compatible que la evidencia revisada no distingue suficientemente de otras explicaciones. Estos niveles no equivalen a severidad ni a porcentajes.
+
+La atribución nominal necesitaría un vínculo discriminante entre estas muestras y el control de la operación: por ejemplo, configuración o implementación distintiva atribuida al actor, o evidencia verificable de administración de la infraestructura. En el material revisado ese vínculo no está demostrado. Esta es la razón del dictamen; no se presenta la ejecución de KQL en un tenant como requisito.
+
+La confianza de un IOC —por ejemplo, que un dominio haya servido una carga— no es confianza de autoría. Los catorce registros de harperjohns pertenecen a la misma investigación y no se suman como catorce atribuciones independientes.
+
+[Catálogo completo](CATALOGO-IOC.md) · [Correlación](CORRELACION.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Volver al aviso](README.md)

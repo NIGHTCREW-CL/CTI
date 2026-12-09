@@ -1,6 +1,6 @@
 # TTPs y cadenas de ataque
 
-**NIGHT CREW · ATT&CK Enterprise · 09-12-2026 · Versión 1.6**
+**NIGHT CREW · ATT&CK Enterprise · 09-12-2026 · Versión 1.7**
 
 El estudio utiliza muestras extraídas de equipos controlados, artefactos y registros asociados, contrastados con fuentes públicas. Se omiten identidades y detalles de los entornos de origen.
 

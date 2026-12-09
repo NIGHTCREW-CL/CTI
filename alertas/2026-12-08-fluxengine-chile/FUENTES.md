@@ -273,6 +273,10 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 **Alcance:** Una misma investigación; sus registros no son corroboraciones independientes. Lectura mediante índice web; acceso directo devuelve una página de control de acceso.
 
+## Alcance de la confianza de atribución
+
+La confianza de atribución de las muestras es **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**; el actor atribuido permanece no establecido. La confianza alta que BlueVoyant publica se refiere a su conjunto Casbaneiro/Horabot. [Dictamen y matriz de evidencia](ACTORES-CANDIDATOS.md).
+
 ## Evitar doble conteo
 
 - Los catorce registros ThreatFox pertenecen al mismo investigador. Su relación nominal con TA2725 remite a Proofpoint.

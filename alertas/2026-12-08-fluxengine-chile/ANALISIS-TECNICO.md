@@ -1,6 +1,6 @@
 # Análisis de muestras y trazabilidad técnica
 
-**NIGHT CREW · 09-12-2026 · Revisión 1.6**
+**NIGHT CREW · 09-12-2026 · Revisión 1.7**
 
 ## Alcance y procedencia
 
@@ -33,7 +33,9 @@ La extracción efectiva de información, el robo de sesiones y el acceso a banca
 
 ## Atribución
 
-**FluxEngine es el malware; TA2725 es un actor de referencia pública.** Proofpoint relaciona ambos nombres. La comparación de las muestras y fuentes refuerza nexos de infraestructura, pero no establece con confianza media o alta la autoría nominal de las campañas analizadas. Malteiro y Augmented Marauder / Water Saci se mantienen como candidatos de comparación. [Dictamen y alternativas](ACTORES-CANDIDATOS.md).
+**Actor atribuido: no establecido.** La confianza de atribución de las muestras es **baja para TA2725, Malteiro y Augmented Marauder / Water Saci**. La identificación de FluxEngine permanece en **alta** y la relación operativa con Documento Compartido en **media**. [Matriz única: evidencia, límite y fuente por candidato](ACTORES-CANDIDATOS.md).
+
+Las asociaciones actor–malware publicadas y las atribuciones de otras operaciones se mantienen con su alcance original. No se trasladan a estas muestras ni se confunden con confianza de un IOC.
 
 ## Integridad, indicadores y documentación
 
