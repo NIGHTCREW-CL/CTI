@@ -1,8 +1,8 @@
 # Hashes adicionales de la cadena judicial
 
-**NIGHT CREW · Revisión 1.2 · 08-12-2026**
+**NIGHT CREW · Revisión 1.6 · 08-12-2026**
 
-Se verificaron doce SHA-256 contra los bytes primarios preservados. Los códigos siguientes sustituyen rutas, nombres de archivo y equipos de origen; la asociación completa permanece bajo reserva. No se publican muestras ejecutables.
+Se verificaron doce SHA-256 de muestras extraídas de equipos controlados contra los bytes preservados. Los códigos siguientes sustituyen rutas, nombres de archivo y equipos de origen; la asociación completa permanece bajo reserva. No se publican muestras ejecutables.
 
 | Referencia | Artefacto | SHA-256 | Etapa y alcance |
 | :--- | :--- | :--- | :--- |
@@ -19,6 +19,6 @@ Se verificaron doce SHA-256 contra los bytes primarios preservados. Los códigos
 | A11 | `.zip` | `c345c9a1c8bfb92f44e901708ec689871eedfdfdaf1fd8fd0d1f7de46cf40909` | Contenedor preservado de la cadena. |
 | A12 | `.zip` | `decc0768a659b2c8dde272d6fd48617f7b0eca005097ffdbcf9d43b39a74ff3a` | Contenedor preservado de la cadena. |
 
-Estos hashes documentan identidad de archivos y etapas. La evidencia de bloqueo de la fase posterior en los equipos correspondientes impide presentarlos como doce implantes o doce infecciones.
+Estos hashes documentan identidad de archivos y etapas. El número de artefactos no representa un recuento de implantes o infecciones.
 
 [CSV con SHA-256 y SHA1 auxiliar](iocs.csv) · [Dictamen de atribución](CORRELACION.md) · [Aviso](README.md)

@@ -1,30 +1,30 @@
 <div align="center">
-<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.5." />
+<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW. FluxEngine: phishing judicial en Chile, acceso remoto bancario y propagación por correo. Revisión 1.6." />
 <p><a href="#cadena-de-ataque">Cadena</a> · <a href="#ttps-prioritarias">TTPs</a> · <a href="#ioc-prioritarios">IOC</a> · <a href="#recomendaciones">Recomendaciones</a> · <a href="#anexos-técnicos">Anexos</a></p>
 </div>
 
 # Phishing judicial en Chile
 
-**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.5**
+**Aviso ejecutivo · NIGHT CREW · Actualizado: 09-12-2026 · Versión: 1.6**
 
-Se confirmó **FluxEngine** en un equipo Windows y distribución posterior de correos maliciosos desde una sesión de Outlook hacia destinatarios internos y externos. La cadena combina señuelos judiciales, archivos maliciosos y persistencia. La línea «Documento Compartido» presenta una relación operativa de **confianza media**. [Evidencia y dictamen](ANALISIS-TECNICO.md).
+A partir de **muestras extraídas de equipos controlados**, NIGHT CREW identificó **FluxEngine** y reconstruyó una cadena de phishing judicial, ejecución de archivos y persistencia. El análisis de los artefactos y registros asociados documenta distribución por correo mediante Outlook. La correlación con «Documento Compartido» tiene **confianza media**. [Evidencia y dictamen](ANALISIS-TECNICO.md).
 
 ## Perfil y atribución
 
 | Elemento | Evaluación |
 | :--- | :--- |
-| **Malware** | **FluxEngine**, RAT bancario. Identificación local de **alta confianza**. |
-| **Actor** | **TA2725**, referencia pública vinculada a FluxEngine por [Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow). **Autoría del caso local no establecida; vínculo de baja confianza.** |
+| **Malware** | **FluxEngine**, RAT bancario. Identificación mediante muestras de **alta confianza**. |
+| **Actor** | **TA2725**, referencia pública vinculada a FluxEngine por [Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow). **Atribución de las campañas analizadas no establecida; vínculo de baja confianza.** |
 | **Motivación y exposición** | Contexto económico: credenciales, acceso bancario y sesiones. Expone equipos Windows y correo personal o corporativo en Chile. |
-| **Candidatos alternativos** | Malteiro y Augmented Marauder / Water Saci; sin atribución local media o alta sustentada. [Comparación](ACTORES-CANDIDATOS.md). |
+| **Candidatos alternativos** | Malteiro y Augmented Marauder / Water Saci; sin atribución nominal de confianza media o alta sustentada. [Comparación](ACTORES-CANDIDATOS.md). |
 
-El control remoto y la captura de pantalla están descritos en la investigación pública de FluxEngine. Otros análisis de las campañas describen robo de cookies y credenciales. **La extracción de información y el robo de sesiones locales no se confirmaron ni se descartaron.** ClaveÚnica, banca, Microsoft e intranets representan exposición potencial, sin acceso efectivo acreditado.
+El control remoto y la captura de pantalla están descritos en la investigación pública de FluxEngine. Otros análisis de las campañas describen robo de cookies y credenciales. **La extracción de información y el robo de sesiones en los entornos analizados no se confirmaron ni se descartaron.** ClaveÚnica, banca, Microsoft e intranets representan exposición potencial, sin acceso efectivo acreditado.
 
 ## Cadena de ataque
 
 <img src="assets/cadena.svg" width="100%" alt="Seis etapas: señuelo, entrega por WebDAV y ZIP/LNK, ejecución de scripts y AutoIt, persistencia, control remoto reportado y redistribución por Outlook. ClickFix no observado." />
 
-La cadena reconstruida corresponde a **ejecución de archivo malicioso**. El mecanismo C2 procede de fuentes públicas; la propagación por correo está observada localmente. [Reconstrucción completa](TTP-Y-CADENAS.md).
+La cadena reconstruida corresponde a **ejecución de archivo malicioso**. El mecanismo C2 procede de fuentes públicas; la distribución por correo está documentada en los registros asociados al material analizado. [Reconstrucción completa](TTP-Y-CADENAS.md).
 
 ## TTPs prioritarias
 
@@ -35,7 +35,7 @@ La cadena reconstruida corresponde a **ejecución de archivo malicioso**. El mec
 | Persistencia | **T1547.001** | Registro Run y acceso directo de inicio. |
 | Carga y configuración C2 | **T1055.012 · T1102.001** | Hollowing en `attrib.exe` y API de Cloudflare, reportados públicamente. |
 | Propagación interna | **T1534** | Envíos posteriores desde Outlook. |
-| Cookies y credenciales | **T1539 · T1555** | Comportamiento publicado para campañas relacionadas; sin extracción local acreditada. |
+| Cookies y credenciales | **T1539 · T1555** | Comportamiento publicado para campañas relacionadas; sin extracción de datos acreditada en el material analizado. |
 
 [29 técnicas con fuente y alcance](TTP-Y-CADENAS.md) · [Matriz CSV](ttp.csv)
 
@@ -44,12 +44,12 @@ La cadena reconstruida corresponde a **ejecución de archivo malicioso**. El mec
 | Función | Indicador desarmado | Alcance |
 | :--- | :--- | :--- |
 | Entrega judicial | `portal-unificado-sentencias[.]lat` | Destino WebDAV preservado. |
-| Documento Compartido | `pdf-0bb4bcb5.eastus2.cloudapp.azure[.]com` | Correos locales y lista pública de distribución. |
-| Panel / carga | `remoto[.]painelst[.]com` | Reportado públicamente; resolución local preservada. |
-| C2 histórico | `72[.]167[.]150[.]114:9000` · `:9002` | Control y pantalla reportados; sin conexión local demostrada. |
+| Documento Compartido | `pdf-0bb4bcb5.eastus2.cloudapp.azure[.]com` | Correos extraídos y lista pública de distribución. |
+| Panel / carga | `remoto[.]painelst[.]com` | Reportado públicamente; resolución preservada en los artefactos. |
+| C2 histórico | `72[.]167[.]150[.]114:9000` · `:9002` | Control y pantalla reportados; sin conexión C2 demostrada en el material analizado. |
 | Host | `HKCU\Software\FluxEngine\Desktop` | Correlacionar con AutoIt renombrado, script y persistencia. |
 
-**[162 indicadores y observables](CATALOGO-IOC.md)** · **[CSV completo](catalogo-indicadores.csv)** · **[Hashes locales](HASHES-ARTEFACTOS.md)**
+**[162 indicadores y observables](CATALOGO-IOC.md)** · **[CSV completo](catalogo-indicadores.csv)** · **[Hashes de muestras](HASHES-ARTEFACTOS.md)**
 
 Los valores son históricos. Priorizar FQDN y comportamiento; las IP pueden reasignarse. El catálogo distingue cargas, componentes legítimos, patrones y candidatos: **no es una lista de bloqueo automático**.
 
@@ -65,7 +65,7 @@ Los valores son históricos. Priorizar FQDN y comportamiento; las IP pueden reas
 <details>
 <summary><strong>Ver correlación de investigaciones</strong></summary>
 
-<img src="assets/correlacion.svg" width="100%" alt="ANCI, Intellroom y ThreatFox comparten el host de panel; Kometa y Raiku conectan la distribución; Proofpoint aporta la referencia TA2725–FluxEngine. La identidad del operador local no está establecida." />
+<img src="assets/correlacion.svg" width="100%" alt="ANCI, Intellroom y ThreatFox comparten el host de panel; Kometa y Raiku conectan la distribución; Proofpoint aporta la referencia TA2725–FluxEngine. La identidad del operador de las campañas analizadas no está establecida." />
 
 ANCI e Intellroom documentan en septiembre el mismo host que la investigación posterior de FluxEngine. Kometa y Raiku conectan hosts de distribución. [Nexos y confianza](CORRELACION.md).
 
@@ -74,7 +74,7 @@ ANCI e Intellroom documentan en septiembre el mismo host que la investigación p
 <details>
 <summary><strong>Ver correos saneados y panel de referencia</strong></summary>
 
-**Señuelo judicial.** Representación documental de un MIME de otra muestra de la línea; el mensaje inicial del equipo comprometido no se recuperó.
+**Señuelo judicial.** Representación documental de un MIME analizado, con datos personales omitidos y enlaces inactivos.
 
 <img src="assets/correo-judicial.png" width="100%" alt="Correo judicial representado desde un MIME, sin destinatario ni datos personales y con enlaces inactivos." />
 
@@ -92,6 +92,6 @@ ANCI e Intellroom documentan en septiembre el mismo host que la investigación p
 
 [Análisis y evidencias](ANALISIS-TECNICO.md) · [Correlación](CORRELACION.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [Catálogo IOC](CATALOGO-IOC.md) · [TTPs y cadenas](TTP-Y-CADENAS.md) · [Fuentes](FUENTES.md) · [KQL](deteccion.kql)
 
-**NIGHT CREW · Disciplina, rigor e integridad.** Aviso independiente, basado en evidencia local de noviembre y fuentes públicas revisadas al 09-12-2026. Datos personales y originales bajo reserva.
+**NIGHT CREW · Disciplina, rigor e integridad.** Investigación independiente basada en muestras extraídas de equipos controlados y fuentes públicas revisadas al 09-12-2026. Se omiten datos personales y detalles de los entornos de origen.
 
 [Todas las alertas](../README.md) · [CTI](../../README.md)

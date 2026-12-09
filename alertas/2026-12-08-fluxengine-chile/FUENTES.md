@@ -4,29 +4,29 @@
 
 ## Método y límites
 
-Se contrastaron indicadores literales, roles de infraestructura, hashes y comportamientos. La revisión de fuentes públicas se suma a la verificación local ya documentada. No se ejecutaron muestras, subieron archivos a terceros ni se probaron credenciales. La lectura de una fuente es distinta de reproducir su experimento.
+Se contrastaron indicadores literales, roles de infraestructura, hashes y comportamientos. La revisión de fuentes públicas se suma al análisis de muestras extraídas de equipos controlados y de sus artefactos asociados. No se ejecutaron muestras, subieron archivos a terceros ni se probaron credenciales. La lectura de una fuente es distinta de reproducir su experimento.
 
 El repositorio de Intellroom se cita en la revisión `6b275663138b2f50246002bf881b171553c479ef`. Su ficha lleva fecha 14-09; la revisión de la carpeta es del 23-09. No se copian sus imágenes ni datos WHOIS personales. El enlace GitHub citado por harperjohns devolvió 404 al consultarlo: se usan sus registros públicos de ThreatFox, accesibles mediante el índice web. Las respuestas HTTP 200 de control de acceso no se contaron como informes recuperados.
 
-Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacidades de sandbox. Es una clasificación publicada por esa fuente; NIGHT CREW no la convierte en una verificación binaria propia. El aviso ANCI clasifica su material como Mispadu/URSA. El conjunto de artefactos local identifica FluxEngine. Estas etiquetas no se declaran sinónimos.
+Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacidades de sandbox. Es una clasificación publicada por esa fuente; NIGHT CREW no la convierte en una verificación binaria propia. El aviso ANCI clasifica su material como Mispadu/URSA. El conjunto de artefactos extraídos identifica FluxEngine. Estas etiquetas no se declaran sinónimos.
 
 ## Registro
 
 <a id="l1"></a>
-### L1 · Ejecución y persistencia locales
+### L1 · Muestras y artefactos de ejecución y persistencia
 
 **Fecha:** noviembre 2026.
 
-**Referencia:** evidencia o aporte bajo reserva.
+**Referencia:** material de investigación bajo reserva.
 
-**Alcance:** Bytes y registros preservados; identidad de víctimas omitida.
+**Alcance:** Muestras extraídas de equipos controlados y registros técnicos asociados; identidades y entornos de origen omitidos.
 
 <a id="l2"></a>
 ### L2 · Envíos posteriores y auditoría
 
 **Fecha:** noviembre 2026.
 
-**Referencia:** evidencia o aporte bajo reserva.
+**Referencia:** material de investigación bajo reserva.
 
 **Alcance:** MIME y auditoría de envío correlacionados; no demuestra infección de receptores.
 
@@ -35,16 +35,16 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 **Fecha:** noviembre-diciembre 2026.
 
-**Referencia:** evidencia o aporte bajo reserva.
+**Referencia:** material de investigación bajo reserva.
 
 **Alcance:** Correo y seguimiento; recepción no equivale a ejecución.
 
 <a id="l4"></a>
-### L4 · Doce ZIP/VBS/SCT locales
+### L4 · Doce muestras ZIP/VBS/SCT
 
 **Fecha:** noviembre 2026.
 
-**Referencia:** [Doce ZIP/VBS/SCT locales](HASHES-ARTEFACTOS.md).
+**Referencia:** [Doce muestras ZIP/VBS/SCT](HASHES-ARTEFACTOS.md).
 
 **Alcance:** Doce hashes recalculados; cuatro SCT analizados estáticamente.
 
@@ -109,7 +109,7 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 **Referencia:** [Kometa Labs: phishing judicial](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms).
 
-**Alcance:** search-ms/WebDAV, señuelo y cookies descritos en su caso.
+**Alcance:** search-ms/WebDAV, señuelo y cookies descritos en su investigación.
 
 <a id="p1"></a>
 ### P1 · Proofpoint: TA2725
@@ -118,7 +118,7 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 **Referencia:** [Proofpoint: TA2725](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow).
 
-**Alcance:** Nombra FluxEngine en el repertorio de TA2725; no publica un vínculo directo con esta operación local.
+**Alcance:** Nombra FluxEngine en el repertorio de TA2725; no publica un vínculo directo con esta actividad representada por las muestras.
 
 <a id="m1"></a>
 ### M1 · MITRE: Malteiro G1026
@@ -143,7 +143,7 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 
 **Fecha:** Recibidos 09-12-2026.
 
-**Referencia:** evidencia o aporte bajo reserva.
+**Referencia:** material de investigación bajo reserva.
 
 **Alcance:** No constan todos en ACF26-01178. Se conserva el origen aportado sin adjudicarlos a ANCI.
 
@@ -278,7 +278,7 @@ Intellroom infiere Mispadu principalmente por rutas de backend y reporta capacid
 - Los catorce registros ThreatFox pertenecen al mismo investigador. Su relación nominal con TA2725 remite a Proofpoint.
 - README, ficha, IOC y evidencia técnica de Intellroom son una investigación; sus referencias a ANY.RUN no constituyen una segunda atribución del operador.
 - MITRE cita SCILabs al describir Malteiro. No se suman ambos como dos confirmaciones independientes.
-- La cadena Kometa ↔ Raiku ↔ evidencia local relaciona infraestructura y entrega. La confianza de Raiku en su conjunto de VM no determina el malware de cada VM.
+- La cadena Kometa ↔ Raiku ↔ muestras y artefactos analizados relaciona infraestructura y entrega. La confianza de Raiku en su conjunto de VM no determina el malware de cada VM.
 - Las coincidencias exactas de panel, artefactos y rutas tienen valor técnico; no se convierten automáticamente en control común durante todos los periodos.
 
 [Catálogo](CATALOGO-IOC.md) · [Actores candidatos](ACTORES-CANDIDATOS.md) · [Volver al aviso](README.md)

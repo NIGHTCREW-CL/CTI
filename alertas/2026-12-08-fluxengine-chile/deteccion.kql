@@ -99,7 +99,7 @@ DeviceRegistryEvents
 | order by Timestamp desc
 
 // 5. Red: panel/carga reportados, hosts de los SCT o IP+puertos C2 históricos.
-// Los puertos proceden de investigación pública; no de tráfico local confirmado.
+// Los puertos proceden de investigación pública; no de tráfico del material analizado confirmado.
 DeviceNetworkEvents
 | where Timestamp >= ago(30d)
 | extend RemoteHost = tolower(tostring(parse_url(
