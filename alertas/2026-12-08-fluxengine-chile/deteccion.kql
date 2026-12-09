@@ -1,0 +1,96 @@
+// NIGHT CREW | Alerta FluxEngine Chile | 2026-12-08 | v1.0
+// Ejecutar cada consulta por separado en Defender Advanced Hunting.
+// Ventana de ejemplo: 30 días. Ajustar a la retención y al periodo investigado.
+// Referencias de esquema revisadas; consultas NO ejecutadas en un tenant.
+// Las tablas requieren las fuentes y licencias correspondientes.
+// Ningún resultado aislado demuestra infección o atribución a TA2725.
+
+// 1. Correo con hosts EXACTOS de entrega. No bloquea dominios completos de Azure.
+// Contiene direcciones personales en sus resultados: mantenerlos bajo reserva.
+let Inicio = ago(30d);
+let Hosts = dynamic([
+    "portal-unificado-sentencias.lat",
+    "pdf-0bb4bcb5.eastus2.cloudapp.azure.com"
+]);
+EmailUrlInfo
+| where Timestamp >= Inicio
+| where UrlDomain in~ (Hosts)
+| distinct NetworkMessageId, UrlDomain
+| join kind=inner (
+    EmailEvents
+    | where Timestamp >= Inicio
+    | project Timestamp, NetworkMessageId, SenderFromAddress,
+              RecipientEmailAddress, Subject, DeliveryAction, DeliveryLocation
+) on NetworkMessageId
+| project Timestamp, NetworkMessageId, SenderFromAddress,
+          RecipientEmailAddress, Subject, UrlDomain, DeliveryAction, DeliveryLocation
+| order by Timestamp desc
+// Puede haber varias filas por mensaje/destinatario/host. No sumar como infectados.
+
+// 2. Ejecución con hashes y artefactos de la muestra preservada.
+// No busca todo AutoIt ni trata su firma legítima como un IOC malicioso.
+DeviceProcessEvents
+| where Timestamp >= ago(30d)
+| where SHA256 =~ "7a827d11c3603c1d48ee31b9f8eadc056c7fd71912bb3e16e6769abed9fe407b"
+    or FolderPath startswith @"C:\zoinxaor\"
+    or ProcessCommandLine contains @"C:\zoinxaor\"
+| project Timestamp, DeviceId, DeviceName, AccountName, FileName,
+          FolderPath, SHA256, ProcessCommandLine, InitiatingProcessFileName
+| order by Timestamp desc
+// El hash es del script: puede no figurar como hash del proceso intérprete.
+// Los otros predicados y la consulta de archivos cubren esa diferencia.
+
+// 3. Archivos de script y accesos directos por hash exacto.
+// Microsoft indica que SHA256 suele estar vacio: se incluyen SHA1
+// recalculados desde los mismos bytes como identificadores auxiliares.
+DeviceFileEvents
+| where Timestamp >= ago(30d)
+| where SHA256 in~ (
+    "7a827d11c3603c1d48ee31b9f8eadc056c7fd71912bb3e16e6769abed9fe407b",
+    "daf8b320ad426bf17f7840eb349cbd6f509dcfd1cc567f7b92189de1d760ab72",
+    "049ec1bc2fdef3b8d8b1dc037f586bf9f01d725cdbc5d06e954c08e7740d2675"
+)
+    or SHA1 in~ (
+        "194b92c6dc7a04f7af98b17ff12cfbb83f9ca6b6",
+        "e86030a297a41364c5cdebd0c1ef8019f4061026",
+        "01de41f90caa073c92abcaf33f5d4dc7bf99406f"
+    )
+| project Timestamp, DeviceId, DeviceName, ActionType, FileName,
+          FolderPath, SHA256, SHA1, InitiatingProcessFileName
+| order by Timestamp desc
+
+// 4. Registro: identidad de familia o persistencia con ruta de esta muestra.
+// contains cubre tanto HKCU como claves de usuario representadas mediante SID.
+DeviceRegistryEvents
+| where Timestamp >= ago(30d)
+| where RegistryKey contains @"\Software\FluxEngine"
+    or (
+        RegistryKey endswith @"\Software\Microsoft\Windows\CurrentVersion\Run"
+        and RegistryValueData contains @"C:\zoinxaor\"
+    )
+| project Timestamp, DeviceId, DeviceName, ActionType, RegistryKey,
+          RegistryValueName, RegistryValueData, InitiatingProcessFileName
+| order by Timestamp desc
+
+// 5. Red: host reportado como panel/carga o IP+puertos C2 históricos.
+// Los puertos proceden de investigación pública; no de tráfico local confirmado.
+DeviceNetworkEvents
+| where Timestamp >= ago(30d)
+| extend RemoteHost = tolower(tostring(parse_url(
+    iff(RemoteUrl contains "://", RemoteUrl, strcat("https://", RemoteUrl))
+).Host))
+| where RemoteHost == "remoto.painelst.com"
+    or (RemoteIP == "72.167.150.114" and RemotePort in (9000, 9002))
+| project Timestamp, DeviceId, DeviceName, ActionType, RemoteUrl,
+          RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc
+// Se normaliza RemoteUrl, que puede ser un host o una URL.
+// Una conexión o intento no demuestra por sí solo exfiltración o control remoto.
+
+// Referencias oficiales:
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailurlinfo-table
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceregistryevents-table
+// https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table

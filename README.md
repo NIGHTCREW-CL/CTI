@@ -29,6 +29,14 @@ Transformar información sobre amenazas en conocimiento útil para la prevenció
 | [Plantilla de registro](templates/REGISTRO.md) | Estructura para documentar trabajo y evidencia. |
 | [Guía de contribución](CONTRIBUTING.md) | Requisitos de calidad y publicación. |
 
+## Alertas preventivas
+
+| Fecha | Publicación |
+| :--- | :--- |
+| 08-12-2026 | [Phishing, FluxEngine y propagación desde correo corporativo en Chile](alertas/2026-12-08-fluxengine-chile/README.md) |
+
+[Ver archivo de alertas](alertas/README.md). Los análisis distinguen evidencia, atribución y riesgos pendientes de confirmar.
+
 ## Herramientas de apoyo a CTI
 
 El directorio [tools](tools/README.md) reúne checkers y comandos para que los clientes revisen su exposición a vulnerabilidades publicadas y prioricen las acciones de protección.
