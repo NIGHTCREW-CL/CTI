@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW: evaluación del vínculo con TA2725. Phishing judicial y malware FluxEngine en Chile; atribución del actor no confirmada." />
+<img src="assets/alerta.svg" width="100%" alt="NIGHT CREW: dictamen de atribución del phishing judicial en Chile. FluxEngine identificado con alta confianza; vínculo contextual con TA2725 de baja confianza." />
 
 **[Correlación](CORRELACION.md) · [Cadena e imágenes](#cadena-de-ataque) · [IOC](#indicadores-para-detección) · [Detección](deteccion.kql)**
 
 </div>
 
-# TA2725 y el phishing judicial en Chile: correlación con FluxEngine y límites de atribución
+# Phishing judicial en Chile: dictamen de atribución, FluxEngine y TA2725
 
 **NIGHT CREW · Cyber Threat Intelligence**<br />
-**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.1<br />
+**Publicado y actualizado:** 8 de diciembre de 2026 · **Versión:** 1.2<br />
 **Evidencia local:** noviembre de 2026, con corte al 2 de diciembre · **Fuentes públicas consultadas:** 8 de diciembre de 2026.
 
-> **Pregunta de inteligencia:** ¿qué relación existe entre las campañas de phishing judicial ya advertidas en Chile, la evidencia local de FluxEngine y el actor TA2725? Correlacionamos infraestructura, componentes y ejecución para distinguir un vínculo técnico de una atribución de operador.
+> **Dictamen de NIGHT CREW:** atribuimos técnicamente la cadena judicial investigada a una operación de distribución de **FluxEngine, con alta confianza**. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. El vínculo nominal con **TA2725 es de baja confianza**: se apoya en el contexto público y no acredita la autoría de la operación local.
 
 ## Antecedentes y aporte de NIGHT CREW
 
@@ -26,15 +26,15 @@ El phishing que suplanta al Poder Judicial ya había sido advertido por el **CSI
 | [Raiku Solutions, 11-11-2026](https://raiku.cl/research/falso-cobro-tgr-azure-es) | Infraestructura de distribución y varios señuelos. | El host exacto de Documento Compartido revisado localmente figura en su lista pública. Es un nexo de infraestructura, no una atribución de actor. |
 | [Proofpoint, 12-11-2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) | Relación pública actor–malware. | Vincula TA2725 con FluxEngine; no vincula directamente nuestros artefactos con el operador. |
 
-**Resultado:** hay coincidencias técnicas comprobadas y una hipótesis de relación con TA2725 que merece seguimiento. **No se ha validado que todos esos avisos correspondan a la misma operación ni que TA2725 controle la cadena local.** La diferencia entre la clasificación Mispadu/URSA del aviso oficial y FluxEngine en la evidencia local se conserva como un punto abierto. [Ver comparación de hashes, hipótesis alternativas y criterios de atribución](CORRELACION.md).
+**Resultado de la correlación:** confirmamos la coincidencia de tres componentes y del esquema de once campos de recolección publicado por ANCI con los SCT locales, además del host de Documento Compartido presente en Raiku. Esto sustenta un nexo de herramientas y distribución. **No atribuye todos los avisos al mismo operador.** La clasificación Mispadu/URSA del aviso oficial se conserva sin equipararla a FluxEngine. [Dictamen, comparación de hashes y fundamento de confianza](CORRELACION.md).
 
-<img src="assets/correlacion.svg" width="100%" alt="Matriz visual de correlación: ANCI aporta tres componentes coincidentes; Raiku un host de distribución exacto; Proofpoint una relación entre TA2725 y FluxEngine. Ninguno demuestra por sí solo la identidad del operador local." />
+<img src="assets/correlacion.svg" width="100%" alt="Correlación: ANCI aporta tres componentes y el esquema de recolección coincidentes; Raiku un host de distribución; Proofpoint el vínculo contextual con TA2725. Dictamen de alta confianza para FluxEngine y baja para la atribución nominal de actor." />
 
-## Evaluación principal
+## Dictamen de atribución NIGHT CREW
 
 La evidencia primaria revisada respalda, con **alta confianza**, la identificación de FluxEngine y una cadena de ejecución asociada a un señuelo judicial. También acredita envíos maliciosos desde una sesión autenticada de Outlook hacia destinatarios internos y externos. La relación de la línea «Documento Compartido» con esa operación es de **confianza media**: existe convergencia de infraestructura y de mensajes posteriores, pero no se recuperó el implante en los equipos examinados de esa línea. [L1–L3]
 
-**TA2725 es una designación de actor; FluxEngine es un malware.** Proofpoint incluye FluxEngine RAT entre las cargas utilizadas por TA2725 y describe una motivación económica. Esa relación pública aporta contexto, pero **no identifica al operador de la actividad local ni permite atribuírsela a TA2725 con alta confianza**. [Proofpoint, 12-11-2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow).
+**TA2725 es el actor citado; FluxEngine es el malware identificado.** Proofpoint relaciona esa familia con TA2725. Nuestro juicio de baja confianza sobre el vínculo nominal procede de valorar esa referencia junto con la cadena, los componentes y la infraestructura; no exige que otro investigador atribuya previamente el caso, ni convierte una asociación de familia en autoría demostrada. [Proofpoint, 12-11-2026](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow), [dictamen técnico](CORRELACION.md).
 
 | Afirmación | Evaluación | Fundamento y límite |
 | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ La evidencia primaria revisada respalda, con **alta confianza**, la identificaci
 | Relación entre señuelo judicial y compromiso | **Alta confianza** | Acceso directo WebDAV, archivo cacheado y secuencia de ejecución; el mensaje inicial concreto del equipo comprometido no se recuperó. [L1] |
 | Envíos posteriores desde correo corporativo | **Alta confianza** | Correos originales correlacionados con auditoría de envío de una sesión de Outlook. No prueba automatización ni nuevas infecciones. [L2] |
 | Relación operativa de «Documento Compartido» | **Confianza media** | Infraestructura y señuelo coincidentes con los envíos posteriores; sin implante corroborado en los equipos revisados de esa línea. [L2–L3] |
-| TA2725 como operador de esta actividad local | **No confirmada** | La asociación pública con la familia no basta para identificar al operador local. |
+| Vínculo nominal con TA2725 | **Baja confianza; autoría local no establecida** | La evidencia coincide con su contexto operativo público, pero no incluye un nexo discriminante que identifique al operador. |
 | Robo de cookies, credenciales o documentos | **No acreditado ni descartado** | No se preservó evidencia suficiente de extracción, descifrado o transferencia atribuible al implante. [L1] |
 
 La confianza expresa solidez de la evidencia; no equivale a severidad. Este aviso describe actividad documentada: **no afirma que los servidores sigan activos en la fecha de publicación**.
@@ -102,17 +102,25 @@ Fuentes: [ThreatFox — panel, registro del 19-11-2026](https://threatfox.abuse.
 
 ## Indicadores para detección
 
-**[Descargar IOC clasificados en CSV](iocs.csv)** · **[Consultas KQL de apoyo](deteccion.kql)**
+**[26 indicadores clasificados en CSV](iocs.csv)** · **[12 hashes adicionales verificados](HASHES-ARTEFACTOS.md)** · **[Consultas KQL](deteccion.kql)**
 
 | Tipo / función | Indicador desarmado | Uso y límite |
 | :--- | :--- | :--- |
 | Entrega judicial | `portal-unificado-sentencias[.]lat` | Preservado en el destino WebDAV del acceso directo. [L1] |
+| Recolección definida en SCT | `portal-unificado-sentencias[.]online` · `pjud-cl[.]lat` | Dominios extraídos literalmente de los scriptlets preservados. Su presencia en código no acredita envío efectivo de datos. [L4] |
 | Entrega de documento compartido | `pdf-0bb4bcb5.eastus2.cloudapp.azure[.]com` | Host exacto en correos y en la línea de distribución. [L2–L3; Raiku] |
 | Panel / carga reportados | `remoto[.]painelst[.]com` | Contexto público e histórico; distinguir resolución de conexión. [ThreatFox; L1] |
 | Script malicioso, SHA-256 | `7a827d11c3603c1d48ee31b9f8eadc056c7fd71912bb3e16e6769abed9fe407b` | Hash recalculado desde los bytes preservados, sin ejecución. [L1] |
 | Persistencia `.lnk`, SHA-256 | `daf8b320ad426bf17f7840eb349cbd6f509dcfd1cc567f7b92189de1d760ab72` | Acceso directo de inicio; hash recalculado. [L1] |
 | Acceso directo judicial, SHA-256 | `049ec1bc2fdef3b8d8b1dc037f586bf9f01d725cdbc5d06e954c08e7740d2675` | Artefacto de la cadena; hash recalculado. [L1] |
 | Artefactos locales | `C:\zoinxaor\` · `GOJTrTOE.lnk` · `Software\FluxEngine\Desktop` | Nombres de una muestra; pueden cambiar. Correlacionar con procesos y persistencia. [L1] |
+| Marcador de correo | `PORTALPJUD0002678` | Identifica mensajes del señuelo; no demuestra infección. [L1] |
+
+Los doce hashes adicionales corresponden a cinco ZIP, tres VBS y cuatro SCT. Se recalcularon contra los originales, conservando su asociación a cada etapa mediante referencias saneadas. No representan doce infecciones. [Inventario público de artefactos](HASHES-ARTEFACTOS.md).
+
+**Contexto separado:** [indicadores-contextuales.csv](indicadores-contextuales.csv) conserva los bloqueos preventivos, el dominio padre del panel y los candidatos sin corroboración primaria. `72[.]167[.]47[.]112` y `156[.]73[.]57[.]2`, bloqueados preventivamente en el caso, también figuran como C2 históricos de otra muestra en la investigación pública; no se declara comunicación local con ellos. [ThreatFox, muestra anterior](https://threatfox.abuse.ch/ioc/2034983/).
+
+`drazicro[.]com[.]br` y sus nombres `ip`/`lurlsource` permanecen sin vínculo causal primario corroborado. La variante `pdf-ff3b2f9d.eastus2.cloudapp.azure[.]com` se mantiene fuera de las dos líneas de este aviso. Las direcciones remitentes permanecen bajo reserva: describen mensajes, no la identidad del atacante.
 
 Los indicadores son históricos y no se comprobaron contra servidores del atacante. Las IP pueden reasignarse. **No bloquear en conjunto Azure, Cloudflare, Gmail, WeTransfer ni AutoIt** por esta alerta. Priorizar hashes maliciosos, FQDN exactos y comportamiento correlacionado; revisar vigencia y dependencias antes de aplicar bloqueos. Una resolución DNS aislada no acredita infección.
 
@@ -140,7 +148,7 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 
 ### Procedencia y referencias
 
-**Evidencia bajo reserva, generalizada para este aviso:** L1, artefactos locales de ejecución y persistencia y revisión forense final; L2, MIME de envíos posteriores correlacionados con auditoría del servicio; L3, correos entrantes y registros de entrega y clic de la línea Documento Compartido. Se recalcularon hashes de los artefactos citados y se verificó la correlación de envíos. Los originales no se publican; el lector no puede reproducir íntegramente esa parte del análisis con este repositorio.
+**Evidencia bajo reserva, generalizada para este aviso:** L1, artefactos locales de ejecución y persistencia y revisión forense final; L2, MIME de envíos posteriores correlacionados con auditoría del servicio; L3, correos entrantes y registros de entrega y clic de la línea Documento Compartido; L4, doce ZIP/VBS/SCT con hashes verificados y análisis estático de cuatro scriptlets. Se recalcularon hashes de los artefactos citados y se verificó la correlación de envíos. Los originales no se publican; el lector no puede reproducir íntegramente esa parte del análisis con este repositorio.
 
 **Fuentes públicas:**
 
@@ -152,7 +160,7 @@ Revisar esta evaluación si aparecen muestras que vinculen las líneas adicional
 - [ThreatFox — remoto.painelst.com](https://threatfox.abuse.ch/ioc/2034971/) y [ThreatFox — 72.167.150.114:9000](https://threatfox.abuse.ch/ioc/2034973/), registros del 19-11-2026. Panel y protocolos reportados por el mismo investigador; no son dos corroboraciones independientes.
 - [MITRE ATT&CK — T1204.002](https://attack.mitre.org/techniques/T1204/002/) y [T1204.004](https://attack.mitre.org/techniques/T1204/004/). Distinción entre apertura de archivo y copia/pegado de código malicioso.
 
-**Revisión 1.1:** se incorpora el antecedente oficial, la comparación exacta de componentes y la separación expresa de ClickFix. Se centra la pregunta en la atribución a TA2725 y se mantienen las reservas sobre operador y exfiltración.
+**Revisión 1.2:** se emite el dictamen propio, se verifican y añaden doce hashes, dos dominios escritos en los SCT y la coincidencia de once campos de recolección con el aviso oficial. Se distinguen indicadores de la cadena, bloqueos preventivos y candidatos sin corroboración. Se mantiene ejecución de archivo malicioso, sin mecanismo ClickFix observado.
 
 ---
 

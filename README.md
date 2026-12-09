@@ -33,7 +33,7 @@ Transformar información sobre amenazas en conocimiento útil para la prevenció
 
 | Fecha | Publicación |
 | :--- | :--- |
-| 08-12-2026 | [TA2725 y el phishing judicial en Chile: correlación con FluxEngine y límites de atribución](alertas/2026-12-08-fluxengine-chile/README.md) |
+| 08-12-2026 | [Phishing judicial en Chile: dictamen de atribución, FluxEngine y TA2725](alertas/2026-12-08-fluxengine-chile/README.md) |
 
 [Ver archivo de alertas](alertas/README.md). Los análisis distinguen evidencia, atribución y riesgos pendientes de confirmar.
 

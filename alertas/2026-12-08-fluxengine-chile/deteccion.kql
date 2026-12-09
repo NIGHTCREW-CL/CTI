@@ -1,4 +1,4 @@
-// NIGHT CREW | Alerta FluxEngine Chile | 2026-12-08 | v1.0
+// NIGHT CREW | Alerta FluxEngine Chile | 2026-12-08 | v1.2
 // Ejecutar cada consulta por separado en Defender Advanced Hunting.
 // Ventana de ejemplo: 30 días. Ajustar a la retención y al periodo investigado.
 // Referencias de esquema revisadas; consultas NO ejecutadas en un tenant.
@@ -10,6 +10,8 @@
 let Inicio = ago(30d);
 let Hosts = dynamic([
     "portal-unificado-sentencias.lat",
+    "portal-unificado-sentencias.online",
+    "pjud-cl.lat",
     "pdf-0bb4bcb5.eastus2.cloudapp.azure.com"
 ]);
 EmailUrlInfo
@@ -48,12 +50,36 @@ DeviceFileEvents
 | where SHA256 in~ (
     "7a827d11c3603c1d48ee31b9f8eadc056c7fd71912bb3e16e6769abed9fe407b",
     "daf8b320ad426bf17f7840eb349cbd6f509dcfd1cc567f7b92189de1d760ab72",
-    "049ec1bc2fdef3b8d8b1dc037f586bf9f01d725cdbc5d06e954c08e7740d2675"
+    "049ec1bc2fdef3b8d8b1dc037f586bf9f01d725cdbc5d06e954c08e7740d2675",
+    "399e0d8bba108efaf2bfb9c67584b1fd6dcd22c63b0faf6c50e3cba97435ff53",
+    "434ad7da09f46099dc10b0c47ef6250c9233285553c03bb2cb4108abf8899c2f",
+    "5dac71cbdb2d7dd5cc92bb548d1239ee60d10647078934e07c061dc89f02980c",
+    "70356c4aecc827fd56844d1aa4b9c1919baa5c0f259435f40642a8500cd0ad5b",
+    "5cd06aeb918e994d1cf56ba670f6fbf5b9cc9fc64e3602ce016f485635a57513",
+    "ea1e5a368f020e633a866fa6adad3c4026deca13ca361001dda587cdcdbd631e",
+    "faf7285bbab9a947e1894f0bc28748b81c440dbb432f3477a32b3f475e714891",
+    "24b17acd464267be9b6bd2562938835cc61db1b1d4458c357d4e85f5f6682faf",
+    "4524bf328220faa3f2262cf162915ce2a9f1742a9ed7345ee2804c580f6c2dec",
+    "a6f42d1c69aba9e7a8e1c6484cb99bba143516d308ba1f486d66d087ae17efdb",
+    "c345c9a1c8bfb92f44e901708ec689871eedfdfdaf1fd8fd0d1f7de46cf40909",
+    "decc0768a659b2c8dde272d6fd48617f7b0eca005097ffdbcf9d43b39a74ff3a"
 )
     or SHA1 in~ (
         "194b92c6dc7a04f7af98b17ff12cfbb83f9ca6b6",
         "e86030a297a41364c5cdebd0c1ef8019f4061026",
-        "01de41f90caa073c92abcaf33f5d4dc7bf99406f"
+        "01de41f90caa073c92abcaf33f5d4dc7bf99406f",
+        "64fa409242344c5207233ed2dcda28ae97691e08",
+        "6b0bf807b797fec939a8a9726a2ff7a7033be974",
+        "16e7569d44b75844f43abfbdd0c3f79324d0cd3d",
+        "487f4f172f4430bd2a7bfd7fa6bc9f516cbaa887",
+        "072b4c69d5ad7d2c183051e948b2af7e4687c6d9",
+        "ed30bc575a1fc908cbbd04998041583b6ebe64d6",
+        "b14e05283d55563d3b8bea37552bf88f1f52ce89",
+        "7f112c4a7918165eea6285cf399549e0588ffee0",
+        "35994e3297cb5dd3e092f1e891059dccea3e7489",
+        "b9c96f3073ae4d3fd48f9797b17b8a3f8682193e",
+        "7a00fac16245dd33240cf96e5cc365c18330fe73",
+        "9dedf6468bbcf53789f88b2cb1cf71825692ecfc"
     )
 | project Timestamp, DeviceId, DeviceName, ActionType, FileName,
           FolderPath, SHA256, SHA1, InitiatingProcessFileName
@@ -72,14 +98,14 @@ DeviceRegistryEvents
           RegistryValueName, RegistryValueData, InitiatingProcessFileName
 | order by Timestamp desc
 
-// 5. Red: host reportado como panel/carga o IP+puertos C2 históricos.
+// 5. Red: panel/carga reportados, hosts de los SCT o IP+puertos C2 históricos.
 // Los puertos proceden de investigación pública; no de tráfico local confirmado.
 DeviceNetworkEvents
 | where Timestamp >= ago(30d)
 | extend RemoteHost = tolower(tostring(parse_url(
     iff(RemoteUrl contains "://", RemoteUrl, strcat("https://", RemoteUrl))
 ).Host))
-| where RemoteHost == "remoto.painelst.com"
+| where RemoteHost in ("remoto.painelst.com", "portal-unificado-sentencias.online", "pjud-cl.lat")
     or (RemoteIP == "72.167.150.114" and RemotePort in (9000, 9002))
 | project Timestamp, DeviceId, DeviceName, ActionType, RemoteUrl,
           RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine

@@ -1,8 +1,10 @@
-# Correlación técnica y evaluación del vínculo con TA2725
+# Dictamen de atribución técnica y correlación con TA2725
 
-**NIGHT CREW · 08-12-2026 · Revisión 1.1**
+**NIGHT CREW · 08-12-2026 · Revisión 1.2**
 
-La pregunta es si los antecedentes públicos y la cadena local corresponden a una misma operación controlada por **TA2725**. **FluxEngine designa el malware identificado localmente.** Se evalúan por separado componente, infraestructura, operación y operador; una coincidencia en un nivel no confirma los siguientes.
+**Dictamen de NIGHT CREW:** atribuimos técnicamente la cadena judicial investigada a una operación de distribución de **FluxEngine, con alta confianza**. La relación de toda la línea Documento Compartido con el mismo operador es **presunta, con confianza media**. El vínculo nominal con **TA2725 tiene baja confianza** y no establece la autoría local. Este es nuestro juicio sobre la evidencia revisada, no una atribución pendiente de que otro investigador la emita.
+
+La identificación del malware, la relación entre campañas y la identidad de quien las controla son conclusiones diferentes. El nombre TA2725 corresponde al actor; FluxEngine corresponde al malware. La confianza se asigna por cada afirmación.
 
 ## 1. Componentes coincidentes con el aviso oficial
 
@@ -18,6 +20,18 @@ Se compararon los SHA-256 de [CSIRT Nacional/ANCI, ACF26-01233](https://csirt.go
 
 **Juicio:** coincidencia de componentes confirmada; posible reutilización de conjunto de herramientas. No confirma identidad de operación o actor ni autoriza a reclasificar el aviso oficial. Estos tres hashes auxiliares **no se incorporan como bloqueos universales** al CSV de IOC: compartirlos no convierte cada archivo en malware.
 
+### Coincidencia estructural en la fase de recolección
+
+Se verificaron los doce hashes adicionales contra los bytes primarios: cinco ZIP, tres VBS y cuatro SCT. Los cuatro SCT definen una URL de recolección con estos campos, en el mismo orden:
+
+```text
+dominio, pc, user, os, vm, lang, mf, md, bios, vmr, av
+```
+
+Ese esquema coincide con la URL publicada en el aviso oficial. En los SCT locales los destinos son `portal-unificado-sentencias[.]online/registrar.php` y `pjud-cl[.]lat/registrar.php`; en el aviso es `oficinajudicialvirtual[.]online/registrar.php`. Se compararon nombres de campos, orden y función, sin divulgar valores de usuarios o equipos. [L4; ACF26-01233]
+
+**Juicio:** la combinación de tres componentes binariamente idénticos y un esquema de recolección coincidente sustenta una relación de herramientas y diseño de la cadena. Es más específica que compartir una temática o la ruta `registrar.php`. Sigue siendo compatible con herramientas reutilizadas por operadores distintos; no establece control común del C2. La presencia de una URL en código prueba su configuración, no una transferencia exitosa. [Doce artefactos verificados](HASHES-ARTEFACTOS.md).
+
 ## 2. Infraestructura y entrega
 
 | Comparación | Coincidencia comprobada | Conclusión permitida | Lo que sigue abierto |
@@ -26,13 +40,13 @@ Se compararon los SHA-256 de [CSIRT Nacional/ANCI, ACF26-01233](https://csirt.go
 | Evidencia local ↔ [Kometa](https://www.kometa.cl/blog/falso-correo-pjud-estafa-ia-redireccion-google-search-ms) | Mecanismos compatibles de señuelo judicial y entrega mediante recursos remotos. | Coincidencia de TTP; útil para ordenar la cadena. | Identidad binaria o infraestructura de control común. |
 | Mensajes de Documento Compartido ↔ envíos posteriores locales | Mismo host de entrega y patrón de señuelo. | Relación operativa de confianza media. | Instalación de FluxEngine en cada destinatario y automatización del envío. |
 
-Compartir un proveedor, una IP de CDN, el idioma o una apariencia judicial tiene escaso valor identificativo por sí solo. Una ruta genérica como `registrar.php` tampoco se usa como prueba de actor. Los FQDN exactos pesan más, pero pueden reutilizarse, compartirse o cambiar de control.
+Compartir un proveedor, una IP de CDN, el idioma o una apariencia judicial tiene escaso valor identificativo por sí solo. La ruta `registrar.php` se considera junto con el esquema concreto de once campos y los componentes coincidentes. Los FQDN exactos pesan más que un proveedor compartido, pero tampoco identifican por sí solos al administrador.
 
 Una línea adicional de cotizaciones comparte otro FQDN exacto con la lista de Raiku y un HELO documentado en su investigación. Se conserva como correlación de infraestructura: sin carga recuperada no se incorpora a FluxEngine ni se atribuye a TA2725. La línea de facturas no tiene un nexo técnico suficiente. Se omiten los datos de las organizaciones receptoras.
 
-## 3. Relación con TA2725
+## 3. Atribución de actor: juicio propio y confianza
 
-[Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) documenta que TA2725 utiliza FluxEngine. Ese vínculo contextual es compatible con la hipótesis investigada, pero la fuente no atribuye nuestros artefactos o mensajes al actor.
+[Proofpoint](https://www.proofpoint.com/uk/blog/threat-insight/europes-threat-landscape-2026-espionage-expands-ai-and-phishing-risks-grow) documenta que TA2725 utiliza FluxEngine. Valoramos esa referencia junto con el malware identificado, la infraestructura, el diseño de entrega y la correlación de componentes. El resultado es un **vínculo nominal de baja confianza**: ninguna de esas observaciones vincula de forma discriminante el control de esta operación con TA2725.
 
 Las alternativas que aún encajan con la evidencia son:
 
@@ -42,7 +56,17 @@ Las alternativas que aún encajan con la evidencia son:
 
 La identificación local de FluxEngine no resuelve la diferencia con la clasificación Mispadu/URSA del aviso oficial. Resolverla requiere comparar las cargas maliciosas y su configuración, no solo el intérprete y las DLL auxiliares. Tampoco el diseño de una pantalla de acceso prueba el C2 ni identifica a su administrador.
 
-**Veredicto de atribución:** TA2725 permanece como hipótesis compatible con el contexto público. **Mismo actor: no validado. Mismo conjunto de componentes en los tres archivos indicados: confirmado. Relación de distribución: documentada para el host exacto indicado.**
+**Veredicto de atribución:**
+
+| Objeto de atribución | Dictamen de NIGHT CREW | Confianza |
+| :--- | :--- | :--- |
+| Cadena judicial e implante local | Operación de distribución de FluxEngine. | Alta. |
+| Envíos posteriores desde el buzón comprometido | Actividad posterior vinculada al compromiso, con emisión autenticada demostrada. | Alta en el vínculo y la emisión; no identifica quién operaba la sesión. |
+| Totalidad de Documento Compartido bajo el mismo operador | Relación operativa presunta por host, señuelo y distribución posterior. | Media. |
+| Material local y aviso ACF26-01233 | Componentes compartidos y esquema de recolección coincidente. | Alta para esas coincidencias; identidad de operación no establecida. |
+| TA2725 como autor de la operación local | Vínculo contextual; no asignamos autoría nominal. | Baja en el vínculo. |
+
+No elevamos la confianza por acumular indicadores que proceden del mismo paquete o del mismo investigador. Tampoco interpretamos que Mispadu y FluxEngine aparezcan en el repertorio público de TA2725 como prueba de que cada muestra de esas familias le pertenece.
 
 ## 4. Distinción de ClickFix
 
@@ -50,7 +74,7 @@ En la cadena local se documenta apertura de archivo malicioso y ejecución de sc
 
 No se adquirió un registro completo de todos los gestos del usuario; esto limita una afirmación absoluta sobre cualquier acción no observada, pero no cambia la clasificación de la secuencia que sí se reconstruyó. Esta distinción **no significa que FluxEngine o TA2725 nunca puedan aparecer en otra cadena con ClickFix**, ni atribuye otras campañas judiciales que empleen esa técnica.
 
-## 5. Qué permitiría elevar la atribución
+## 5. Fundamento del límite de confianza nominal
 
 | Evidencia adicional | Qué ayudaría a resolver |
 | :--- | :--- |
@@ -58,6 +82,6 @@ No se adquirió un registro completo de todos los gestos del usuario; esto limit
 | Reutilización de C2 o de identificadores operativos discriminantes, con rol y fechas corroborados. | Si existe infraestructura de control común, frente a un servicio compartido o un indicador histórico. |
 | Secuencias de entrega y control correlacionadas en el tiempo o confirmación técnica del emisor de la atribución. | Si las relaciones observadas pertenecen a una misma operación y justifican nombrar al operador. |
 
-Son vacíos de inteligencia, no pruebas ya obtenidas. No se ejecutaron nuevas muestras ni se consultó infraestructura del atacante para preparar esta revisión.
+Esos nexos no están acreditados en el material revisado. Cuatro consultas por hash a informes existentes de VirusTotal, incluidas las muestras local y de referencia, no encontraron reportes; ese resultado no atribuye, exculpa ni clasifica como seguro ningún artefacto. No se subieron archivos, ejecutaron muestras ni consultaron servidores del atacante.
 
 [Volver al aviso](README.md)
